@@ -18,9 +18,9 @@ window.CAMPAIGN = {
   // received  = money in the bank
   // committed = promised but not yet received (approved grants, pledges, future PAD payments)
   streams: {
-    majorDonations: { label: "Major donations", received: 92500, committed: 60000 },
+    majorDonations: { label: "Major donations", received: 0, committed: 60000 },
     grants:         { label: "Grants",          received: 0,     committed: 0 },
-    general:        { label: "One-time gifts",  received: 18600, committed: 0 }
+    general:        { label: "One-time gifts",  received: 0, committed: 0 }
   },
 
   // Target completion month. Forecasts count money expected before this month.
@@ -76,43 +76,50 @@ window.CAMPAIGN = {
     { name: "Contingency",                        cost: null,  raised: 0,     icon: "fa-shield-halved",     naming: false }
   ],
 
-  grants: [
-    // No grants have been applied for yet. Status: Planned, Submitted, Approved, Declined or Received.
-    { funder: "Alberta Community Facility Enhancement Program (CFEP)", requested: 500000, status: "Planned", decision: "Not yet applied" },
-    { funder: "Local community foundation (to be chosen)",            requested: 25000,  status: "Planned", decision: "Not yet applied" },
-    { funder: "Enabling Accessibility Fund (federal)",                 requested: 75000,  status: "Planned", decision: "Not yet applied" }
-  ],
-
-  // Recognition tiers (names and thresholds are for the committee to decide).
+  // Recognition tiers, based on a donor's total gifts and commitments to the building
+  // project over the 3-year campaign (names and thresholds are for the committee to decide).
   tiers: [
-    { id: "foundation", name: "Foundation", min: 25000, note: "$25,000 and above" },
-    { id: "pillar",     name: "Pillar",     min: 10000, note: "$10,000 to $24,999" },
-    { id: "builder",    name: "Builder",    min: 5000,  note: "$5,000 to $9,999" },
-    { id: "supporter",  name: "Supporter",  min: 0,     note: "Up to $4,999" }
+    { id: "cornerstone", name: "Cornerstone", min: 25000, note: "$25,000 and above" },
+    { id: "pillar",     name: "Pillar",      min: 10000, note: "$10,000 to $24,999" },
+    { id: "builder",    name: "Builder",     min: 5000,  note: "$5,000 to $9,999" },
+    { id: "friend",     name: "Friend of the Hall", plural: "Friends of the Hall", min: 0,     note: "Up to $4,999" }
   ],
 
-  // Donors who agreed to be named. Amounts are never shown, only tiers.
+  // Donors who agreed to be named. Amounts are never shown. The tier is based on
+  // each donor's total gifts and commitments to the building project over the
+  // 3-year campaign. listing "name-only": the donor asked not to be tied to a tier,
+  // so the name shows only when all tiers are shown.
   donors: [
-    { name: "Donor Family A",                         tier: "foundation", type: "one-time", part: "Commercial kitchen" },
-    { name: "Donor Family B",                         tier: "foundation", type: "committed" },
-    { name: "In memory of a beloved mother",          tier: "pillar",     type: "tribute",  part: "Main meditation and assembly hall" },
-    { name: "Donor C",                                tier: "pillar",     type: "one-time" },
-    { name: "Donor Family D",                         tier: "builder",    type: "monthly" },
-    { name: "Donor E",                                tier: "builder",    type: "one-time", part: "Stage, classrooms, and sound" },
-    { name: "Donor Family F",                         tier: "builder",    type: "monthly" },
-    { name: "Anonymous",                              tier: "builder",    type: "one-time" },
-    { name: "Donor G",                                tier: "supporter",  type: "monthly" },
-    { name: "Donor Family H",                         tier: "supporter",  type: "monthly" },
-    { name: "In honour of our teachers",              tier: "supporter",  type: "tribute" },
-    { name: "Donor I",                                tier: "supporter",  type: "one-time" },
-    { name: "Donor Family J",                         tier: "supporter",  type: "monthly" },
-    { name: "Anonymous",                              tier: "supporter",  type: "monthly" }
-  ],
-
-  // Promised but not yet received.
-  commitments: [
-    { who: "Donor Family B",                   what: "Foundation tier major donation, paid in installments", when: "2027 to 2028" },
-    // The two monthly PAD rows are added by the page from the pad list above.
+    { name: "Donor Family A",                 tier: "cornerstone", type: "one-time", part: "Commercial kitchen" },
+    { name: "Donor Family B",                 tier: "cornerstone", type: "committed" },
+    { name: "Donor C",                        tier: "pillar",      type: "one-time", listing: "name-only" },
+    { name: "In memory of a beloved mother",  tier: "pillar",      type: "tribute",  part: "Main meditation and assembly hall" },
+    { name: "Donor Family K",                 tier: "pillar",      type: "monthly" },
+    { name: "Donor Family D",                 tier: "builder",     type: "monthly" },
+    { name: "Donor E",                        tier: "builder",     type: "one-time", part: "Stage, classrooms, and sound" },
+    { name: "Donor Family F",                 tier: "builder",     type: "monthly" },
+    { name: "Donor L",                        tier: "builder",     type: "monthly",  listing: "name-only" },
+    { name: "Anonymous",                      tier: "builder",     type: "one-time" },
+    { name: "Donor G",                        tier: "friend",      type: "monthly" },
+    { name: "Donor Family H",                 tier: "friend",      type: "monthly" },
+    { name: "In honour of our teachers",      tier: "friend",      type: "tribute" },
+    { name: "Donor I",                        tier: "friend",      type: "one-time" },
+    { name: "Donor Family J",                 tier: "friend",      type: "monthly" },
+    { name: "Donor M",                        tier: "friend",      type: "monthly" },
+    { name: "Donor Family N",                 tier: "friend",      type: "monthly" },
+    { name: "Donor O",                        tier: "friend",      type: "one-time" },
+    { name: "Donor Family P",                 tier: "friend",      type: "monthly" },
+    { name: "Donor Q",                        tier: "friend",      type: "monthly" },
+    { name: "In memory of our grandparents",  tier: "friend",      type: "tribute" },
+    { name: "Donor Family R",                 tier: "friend",      type: "monthly" },
+    { name: "Donor S",                        tier: "friend",      type: "one-time" },
+    { name: "Donor Family T",                 tier: "friend",      type: "monthly" },
+    { name: "Donor U",                        tier: "friend",      type: "monthly" },
+    { name: "Donor Family V",                 tier: "friend",      type: "monthly" },
+    { name: "Donor W",                        tier: "friend",      type: "one-time" },
+    { name: "Donor Family X",                 tier: "friend",      type: "monthly" },
+    { name: "Anonymous",                      tier: "friend",      type: "monthly" },
+    { name: "Anonymous",                      tier: "friend",      type: "one-time" }
   ],
 
   timeline: [

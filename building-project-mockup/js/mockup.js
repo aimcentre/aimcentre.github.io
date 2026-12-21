@@ -62,10 +62,6 @@
       startMonth: pledgedDonors.reduce((a, d) => d.firstPayment < a ? d.firstPayment : a, "9999-12")
     }
   });
-  C.commitments.push(
-    { who: `Monthly Building-fund Donors (${C.pad.members} members)`, what: `${money(C.pad.monthlyTotal)} a month in total`, when: `${money(padNow.committed)} to come by ${new Date(C.targetDate + "-15").toLocaleDateString("en-CA", { month: "short", year: "numeric" })}` },
-    { who: `Pledged monthly donors (${C.pad.pledged.members} members)`, what: `${money(C.pad.pledged.monthlyTotal)} a month, first payment not yet made`, when: `Expected from ${new Date(C.pad.pledged.startMonth + "-15").toLocaleDateString("en-CA", { month: "short", year: "numeric" })}` }
-  );
   // Monthly points for the chart, from launch to now.
   //  received = balance at the end of the month (savings + PAD payments received)
   //  base     = the same, before any first payments made that month (where the
@@ -216,9 +212,9 @@
   const streamCards = [
     { name: "Savings", icon: "fa-piggy-bank", value: savings, detail: `${money(C.openingSavings)} at launch, plus ${money(C.savingsMonthly)} a month` },
     { name: "Major donations", icon: "fa-gem", value: s.majorDonations.received + s.majorDonations.committed, detail: `${money(s.majorDonations.received)} received · ${money(s.majorDonations.committed)} committed` },
-    { name: "Grants", icon: "fa-landmark", value: s.grants.received + s.grants.committed, detail: C.grants.some(g => g.status !== "Planned")
-      ? `${money(s.grants.committed)} approved · ${money(C.grants.filter(g => g.status === "Submitted").reduce((a, g) => a + g.requested, 0))} awaiting decision`
-      : `No applications yet · ${C.grants.length} planned` },
+    { name: "Grants", icon: "fa-landmark", value: s.grants.received + s.grants.committed, detail: s.grants.received + s.grants.committed > 0
+      ? `${money(s.grants.received)} received · ${money(s.grants.committed)} approved`
+      : "Still in preparation" },
     { name: "Monthly Building-fund Donors", icon: "fa-calendar-check", value: padCommittedTotal, detail: `${C.pad.members} families · ${money(C.pad.monthlyTotal)}/month · ${money(C.pad.collected)} collected` }
   ];
   $("[data-streams]").innerHTML = streamCards.map(sc => `
@@ -227,12 +223,6 @@
       <div class="stream__value">${money(sc.value)}</div>
       <div class="stream__detail">${sc.detail}</div>
     </div>`).join("") ;
-
-  /* ---------- Grants table ---------- */
-  $("[data-grants]").innerHTML = `<table class="table">
-    <thead><tr><th scope="col">Funder</th><th scope="col" class="num">Amount</th><th scope="col">Status</th><th scope="col">Decision</th></tr></thead>
-    <tbody>${C.grants.map(g => `<tr><td>${esc(g.funder)}</td><td class="num">${money(g.requested)}</td><td><span class="status status--${g.status}">${g.status}</span></td><td>${esc(g.decision)}</td></tr>`).join("")}</tbody>
-  </table>`;
 
   /* ---------- Growth chart (SVG) ---------- */
   // Solid line: savings + received donations. Each month it rises by the savings
@@ -410,43 +400,54 @@
     const totalGift = monthly * C.pad.termMonths;
     const tier = C.tiers.find(t => totalGift >= t.min);
     padResult.innerHTML = `${money(monthly)} a month for 3 years = <strong>${money(totalGift)}</strong><br>` +
-      `<span class="fine">That's about ${Math.max(1, Math.round(totalGift / 150))} chairs for the meditation hall, and a place in the <em>${tier.name}</em> tier.</span>`;
+      `<span class="fine">That earns a place in the <em>${tier.name}</em> tier.</span>`;
   }
   $$('input[name="pad"]').forEach(r => r.addEventListener("change", () => { padCustom.value = ""; updatePad(); }));
   padCustom.addEventListener("input", () => { if (padCustom.value) $$('input[name="pad"]').forEach(r => { r.checked = false; }); updatePad(); });
   updatePad();
 
   /* ---------- Donor wall ---------- */
-  const typeInfo = {
-    "one-time": { icon: "fa-hand-holding-heart", label: "One-time gift" },
-    monthly:    { icon: "fa-calendar-check",     label: "Monthly donors" },
-    tribute:    { icon: "fa-dove",               label: "Tribute gift" },
-    committed:  { icon: "fa-handshake",          label: "Committed" }
-  };
-  function renderDonors(filter) {
-    $("[data-donor-wall]").innerHTML = C.tiers.map(t => {
-      const list = C.donors
-        .filter(d => d.tier === t.id && (filter === "all" || d.type === filter))
-        .sort((a, b) => (a.name === "Anonymous") - (b.name === "Anonymous") || a.name.localeCompare(b.name));
-      return `<section class="tier tier--${t.id}" aria-label="${t.name} tier">
-        <h3 class="tier__name">${t.name}</h3>
-        <p class="tier__note">${t.note}</p>
-        ${list.length ? `<ul>${list.map(d => `<li><span class="donor__name">${esc(d.name)}</span>
-          <span class="donor__meta"><i class="fas ${typeInfo[d.type].icon}" aria-hidden="true"></i>${typeInfo[d.type].label}${d.part ? " · " + esc(d.part) : ""}</span></li>`).join("")}</ul>`
-          : `<p class="tier__empty">Be the first in this tier.</p>`}
-      </section>`;
-    }).join("");
-  }
-  renderDonors("all");
-  $$(".chip").forEach(chip => chip.addEventListener("click", () => {
-    $$(".chip").forEach(c => { c.classList.toggle("is-active", c === chip); c.setAttribute("aria-pressed", c === chip); });
-    renderDonors(chip.dataset.filter);
-  }));
+  // One alphabetical list of names. The scale picks the lowest tier to show:
+  // choosing a tier shows it and every tier above it. Donors who asked for
+  // "name only" are never tied to a tier, so they appear only when all tiers show.
+  const tierIndex = id => C.tiers.findIndex(t => t.id === id);
+  const lastLevel = C.tiers.length - 1;
+  const scale = $("[data-level-scale]");
+  scale.innerHTML = `<span class="level-scale__fill" aria-hidden="true"></span>` + C.tiers.map((t, i) =>
+    `<label class="level-scale__stop"><input type="radio" name="donor-level" value="${i}" aria-label="${t.plural || t.name}" class="visually-hidden"${i === lastLevel ? " checked" : ""}><span>${t.plural || t.name}</span></label>`).join("");
+  $("[data-level-help-list]").innerHTML = C.tiers.map(t => `<dt>${t.name}</dt><dd>${t.note}</dd>`).join("");
 
-  $("[data-commitments]").innerHTML = `<table class="table">
-    <thead><tr><th scope="col">From</th><th scope="col">Commitment</th><th scope="col">When</th></tr></thead>
-    <tbody>${C.commitments.map(c => `<tr><td>${esc(c.who)}</td><td>${esc(c.what)}</td><td>${esc(c.when)}</td></tr>`).join("")}</tbody>
-  </table>`;
+  function renderDonors(level) {
+    const all = level === lastLevel;
+    const shown = C.donors.filter(d => d.listing === "name-only" ? all : tierIndex(d.tier) <= level);
+    const named = shown.filter(d => d.name !== "Anonymous").sort((a, b) => a.name.localeCompare(b.name));
+    const anon = shown.length - named.length;
+    $("[data-donor-wall]").innerHTML = named.length
+      ? `<ul>${named.map(d => `<li${d.type === "tribute" ? ' class="is-tribute"' : ""}>${esc(d.name)}</li>`).join("")}</ul>`
+      : `<p class="donor-names__empty">No named donors at this level yet. Yours could be the first.</p>`;
+    if (anon) $("[data-donor-wall]").insertAdjacentHTML("beforeend",
+      `<p class="donor-names__anon">and ${anon} ${anon === 1 ? "donor who" : "donors who"} asked not to be named</p>`);
+    const range = all ? "all donors" : level === 0 ? `${C.tiers[0].plural || C.tiers[0].name} only` : `${C.tiers[0].name} to ${C.tiers[level].name}`;
+    $("[data-level-status]").textContent = `Showing ${range} · ${shown.length} ${shown.length === 1 ? "donor" : "donors"}`;
+    scale.style.setProperty("--level", level + 1);
+    scale.style.setProperty("--levels", C.tiers.length);
+    $$(".level-scale__stop", scale).forEach((s, i) => s.classList.toggle("is-in", i <= level));
+  }
+  renderDonors(lastLevel);
+  scale.addEventListener("change", e => renderDonors(+e.target.value));
+
+  const helpBtn = $("[data-level-help]"), helpPanel = $("[data-level-help-panel]");
+  const setHelp = open => { helpPanel.hidden = !open; helpBtn.setAttribute("aria-expanded", open); };
+  helpBtn.addEventListener("click", () => setHelp(helpPanel.hidden));
+  document.addEventListener("click", e => { if (!e.target.closest(".level-help")) setHelp(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !helpPanel.hidden) { setHelp(false); helpBtn.focus(); } });
+
+  // Give form: "name only" means nothing when listed as Anonymous.
+  $$('input[name="recog"]').forEach(r => r.addEventListener("change", () => {
+    const anon = $('input[name="recog"]:checked').value === "anon";
+    $("[data-name-only]").hidden = anon;
+    $(".recognition__hint").hidden = anon;
+  }));
 
   /* ---------- Updates and timeline ---------- */
   $("[data-updates]").innerHTML = C.updates.map(u => `

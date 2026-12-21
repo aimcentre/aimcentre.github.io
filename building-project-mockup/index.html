@@ -51,36 +51,36 @@
     <div class="hero__overlay">
       <div class="container hero__content">
         <p class="hero__eyebrow">The Community Hall Project</p>
-        <h1 id="hero-title" class="hero__title">Building a Home for Our Sangha</h1>
-        <p class="hero__lead">A hall for meditation, the Dhamma, our children and our community, built together, one gift at a time.</p>
+        <h1 id="hero-title" class="hero__title">Building Together, for our Future</h1>
+        <p class="hero__lead">A hall for meditation, Dhamma teaching, our children's programs, and our community.</p>
 
         <div class="hero__progress card-glass">
           <div class="hero__progress-head">
-            <h2 class="hero__progress-title">3-year funding forecast</h2>
+            <h2 class="hero__progress-title"><span class="desk-only">3-year funding forecast</span><span class="mob-only">Funding forecast to <span data-bind="targetDate"></span></span></h2>
             <span class="hero__target"><i class="fas fa-flag-checkered" aria-hidden="true"></i> Target completion: <strong data-bind="targetDate"></strong></span>
           </div>
 
           <div class="forecast">
             <div class="forecast__item forecast__item--received">
-              <span class="forecast__label">Received to date</span>
+              <span class="forecast__label">Received<span class="desk-only"> to date</span></span>
               <span class="forecast__value" data-bind="received"></span>
               <span class="forecast__note">Savings plus one-time and monthly donations received so far</span>
             </div>
             <div class="forecast__item forecast__item--confirmed">
-              <span class="forecast__label">Confirmed forecast by <span data-bind="targetShort"></span></span>
+              <span class="forecast__label">Confirmed<span class="desk-only"> forecast by <span data-bind="targetShort"></span></span></span>
               <span class="forecast__value" data-bind="confirmedForecast"></span>
-              <span class="forecast__note">Received to date, plus monthly savings contributions and PAD donations still to come from signed-up donors</span>
+              <span class="forecast__note">Received to date, plus growth with confirmed commitments</span>
             </div>
             <div class="forecast__item forecast__item--pledged">
-              <span class="forecast__label">Pledged forecast by <span data-bind="targetShort"></span></span>
+              <span class="forecast__label">Pledged<span class="desk-only"> forecast by <span data-bind="targetShort"></span></span></span>
               <span class="forecast__value" data-bind="pledgedForecast"></span>
-              <span class="forecast__note">Confirmed forecast, plus new monthly pledges that are awaiting their first payment</span>
+              <span class="forecast__note">Confirmed forecast, plus new donation pledges</span>
             </div>
           </div>
 
           <div class="progress-bar progress-bar--hero" data-hero-bar></div>
           <div class="hero__scale"><span>$0</span><span>Goal <strong data-bind="goal"></strong></span></div>
-          <p class="hero__meta"><span data-bind="pledgedPercent"></span> of the goal forecast by <span data-bind="targetDate"></span> · <span data-bind="padMembers"></span> families giving monthly, <span data-bind="pledgedMembers"></span> more pledged · Updated <span data-bind="lastUpdated"></span></p>
+          <p class="hero__meta"><span data-bind="pledgedPercent"></span> of the <span class="mob-only"><span data-bind="goal"></span> </span>goal<span class="desk-only"> forecast by <span data-bind="targetDate"></span> · <span data-bind="padMembers"></span> families giving monthly, <span data-bind="pledgedMembers"></span> more pledged · Updated <span data-bind="lastUpdated"></span></span></p>
         </div>
 
         <div class="hero__actions">
@@ -185,7 +185,9 @@
 
       <h3 class="subhead">Engineering drawings</h3>
       <p class="badge badge--warn"><i class="fas fa-circle-info" aria-hidden="true"></i> Preliminary, subject to permit approval</p>
-      <div class="table-wrap">
+      <details class="data-details">
+        <summary>Show the drawings (5 sheets)</summary>
+        <div class="table-wrap">
         <table class="table">
           <thead>
             <tr><th scope="col">Sheet</th><th scope="col">Title</th><th scope="col">Revision</th><th scope="col">Date</th><th scope="col"><span class="visually-hidden">Download</span></th></tr>
@@ -198,7 +200,8 @@
             <tr><td>M-101</td><td>Mechanical and kitchen ventilation</td><td>Rev 0</td><td>[Date]</td><td><span class="link-disabled"><i class="fas fa-file-pdf" aria-hidden="true"></i> PDF to come</span></td></tr>
           </tbody>
         </table>
-      </div>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -251,12 +254,6 @@
       </div>
 
       <div class="stream-grid" data-streams></div>
-
-      <div class="panel">
-        <h3 class="panel__title">Grant applications</h3>
-        <div class="table-wrap" data-grants></div>
-        <p class="placeholder-note">Grants count as committed only once approved, and as received only once paid.</p>
-      </div>
 
       <p class="updated">Last updated <span data-bind="lastUpdated"></span>. Figures are updated monthly by the treasurer.</p>
     </div>
@@ -352,20 +349,26 @@
     <div class="container">
       <p class="section__eyebrow">With gratitude</p>
       <h2 id="donors-title" class="section__title">Our donors</h2>
-      <p class="section__intro">We thank every donor. Names appear only with the donor's permission, in alphabetical order within each tier. Amounts are never shown.</p>
+      <p class="section__intro">We thank every donor. Names appear only with the donor's permission, in alphabetical order. Amounts are never shown.</p>
 
-      <div class="filters" role="group" aria-label="Filter donors">
-        <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="chip" data-filter="one-time" aria-pressed="false">One-time</button>
-        <button type="button" class="chip" data-filter="monthly" aria-pressed="false">Monthly donors</button>
-        <button type="button" class="chip" data-filter="tribute" aria-pressed="false">In honour or memory</button>
-        <button type="button" class="chip" data-filter="committed" aria-pressed="false">Committed</button>
+      <div class="level-filter">
+        <span class="level-filter__label" id="level-filter-label">Show donors at:</span>
+        <div class="level-scale" role="radiogroup" aria-labelledby="level-filter-label" data-level-scale></div>
+        <div class="level-help">
+          <button type="button" class="level-help__btn" aria-expanded="false" aria-controls="level-help-panel" data-level-help>
+            <i class="fas fa-circle-question" aria-hidden="true"></i><span class="visually-hidden">About the donor tiers</span>
+          </button>
+          <div class="level-help__panel" id="level-help-panel" role="dialog" aria-label="About the donor tiers" hidden data-level-help-panel>
+            <p class="level-help__title">Donor tiers</p>
+            <p class="level-help__text">Tiers are based on each donor's total gifts and commitments to the building project over the 3-year campaign: one-time gifts, monthly donations and pledged amounts together.</p>
+            <dl class="level-help__list" data-level-help-list></dl>
+            <p class="level-help__text">Choosing a tier shows that tier and every tier above it. Some donors ask to be listed by name only; they appear when all tiers are shown.</p>
+          </div>
+        </div>
       </div>
+      <p class="level-filter__status" aria-live="polite" data-level-status></p>
 
-      <div class="donor-wall" data-donor-wall></div>
-
-      <h3 class="subhead">Future commitments</h3>
-      <div class="table-wrap" data-commitments></div>
+      <div class="donor-names" data-donor-wall></div>
     </div>
   </section>
 
@@ -398,7 +401,7 @@
         <details><summary>Will I get a tax receipt?</summary><p>Yes. ABVA is a registered charity and issues official donation receipts for eligible gifts. Monthly donors receive one receipt each year.</p></details>
         <details><summary>How does the 3-year monthly commitment work?</summary><p>You choose a monthly amount. Our treasurer sends you a pre-authorized debit (PAD) agreement through our bank or giving platform. The gift is taken once a month for 36 months. We never collect bank details on this website.</p></details>
         <details><summary>Can I change or stop my monthly gift?</summary><p>Yes. Contact the treasurer at any time to change the amount or stop. Your PAD agreement explains your rights to cancel.</p></details>
-        <details><summary>Can I give without my name being shown?</summary><p>Yes. Names are shown only if you say so. You can also be listed as "Anonymous", or give in honour or in memory of someone.</p></details>
+        <details><summary>Can I give without my name being shown?</summary><p>Yes. Names are shown only if you say so. You can also be listed as "Anonymous", give in honour or in memory of someone, or ask for your name to be shown without linking it to a donor tier.</p></details>
         <details><summary>Can I give shares instead of cash?</summary><p>Yes. Gifts of publicly traded shares can bring extra tax benefits. Please contact the treasurer before transferring.</p></details>
         <details><summary>What if we raise more than we need?</summary><p>[Board to confirm.] Any surplus will go to furnishing and maintaining the hall.</p></details>
         <details><summary>Can our group hold a fundraising event for the hall?</summary><p>Yes, and thank you. Use "Organize a campaign" to tell us about your event. The building committee will contact you to approve it before you use the centre's name, and to agree how donations and receipts will be handled.</p></details>
@@ -521,6 +524,8 @@
       <label><input type="radio" name="recog" value="named" checked> Show me as: <input type="text" class="inline-input" placeholder="e.g. Your name or your family" aria-label="Name to show"></label>
       <label><input type="radio" name="recog" value="tribute"> In honour or memory of: <input type="text" class="inline-input" placeholder="Name" aria-label="Tribute name"></label>
       <label><input type="radio" name="recog" value="anon"> List me as "Anonymous"</label>
+      <label class="recognition__option" data-name-only><input type="checkbox" name="recog-name-only"> Show my name without linking it to a donor tier</label>
+      <p class="fine recognition__hint">Donor tiers are based on your total gifts and commitments to the building project over the 3 years. With this ticked, your name appears only in the full list of donors.</p>
     </fieldset>
 
     <p class="fine" data-show-for="monthly">You won't be asked for bank details here. We will send you the PAD agreement to sign.</p>
