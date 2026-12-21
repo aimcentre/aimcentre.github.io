@@ -453,7 +453,11 @@
 </footer>
 
 <!-- Sticky give button on phones -->
-<button type="button" class="sticky-give" data-give="one-time"><i class="fas fa-hand-holding-heart" aria-hidden="true"></i> Give to the hall</button>
+<nav class="sticky-actions" aria-label="Ways to help" data-sticky-actions>
+  <button type="button" class="sticky-actions__btn sticky-actions__btn--primary" data-give="monthly"><i class="fas fa-hand-holding-heart" aria-hidden="true"></i><span>Pledge now</span></button>
+  <button type="button" class="sticky-actions__btn" data-impact><i class="fas fa-calculator" aria-hidden="true"></i><span>Your impact</span></button>
+  <button type="button" class="sticky-actions__btn" data-campaign><i class="fas fa-people-group" aria-hidden="true"></i><span>Campaign</span></button>
+</nav>
 
 <!-- ============ GIVE DIALOG ============ -->
 <dialog class="modal" id="give-dialog" aria-labelledby="give-title">

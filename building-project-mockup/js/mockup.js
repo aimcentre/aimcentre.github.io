@@ -646,7 +646,7 @@
 
   const subLinks = $$(".subnav a");
   const sections = subLinks.map(a => $(a.getAttribute("href")));
-  const sticky = $(".sticky-give");
+  const sticky = $("[data-sticky-actions]");
   const hero = $(".hero");
   const onScroll = () => {
     const pos = window.scrollY + $(".site-header").offsetHeight + $(".subnav").offsetHeight + 40;

@@ -345,7 +345,7 @@ a:hover { color: var(--brown-dark); }
 .form-message { background: #dff3e6; color: #00602a; padding: .8rem 1rem; border-radius: 8px; margin: 0; }
 
 /* ---------- Sticky give (phones) ---------- */
-.sticky-give { display: none; }
+.sticky-actions { display: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 992px) {
@@ -382,8 +382,16 @@ a:hover { color: var(--brown-dark); }
   .give-form__grid { grid-template-columns: 1fr; }
   .site-footer__grid { grid-template-columns: 1fr; }
   .section { padding: 3.2rem 0; }
-  .sticky-give { display: flex; position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 60; justify-content: center; gap: .5rem; padding: .9rem; border: 0; border-radius: 999px; background: var(--gold); color: #3a2200; font: 700 1.05rem var(--font-body); box-shadow: 0 8px 24px rgba(0,0,0,.25); transform: translateY(150%); transition: transform .3s; }
-  .sticky-give.is-shown { transform: none; }
+  /* Phones: the hero buttons move to a slim bar that slides up once the hero is scrolled past. */
+  .hero__actions { display: none; }
+  body { padding-bottom: 64px; }
+  .sticky-actions { display: grid; grid-template-columns: 1.25fr 1fr 1fr; align-items: center; gap: .4rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: .4rem .6rem calc(.4rem + env(safe-area-inset-bottom)); background: rgba(255,255,255,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(60,30,10,.08); transform: translateY(110%); transition: transform .3s ease; }
+  .sticky-actions.is-shown { transform: none; }
+  .sticky-actions__btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; min-height: 46px; padding: .3rem .2rem; border: 0; border-radius: 12px; background: none; color: var(--brown); font: 700 .72rem var(--font-body); cursor: pointer; }
+  .sticky-actions__btn i { font-size: 1.05rem; }
+  .sticky-actions__btn:active { background: var(--tint); }
+  .sticky-actions__btn--primary { flex-direction: row; gap: .45rem; border-radius: 999px; background: var(--gold); color: #3a2200; font-size: .88rem; box-shadow: 0 2px 8px rgba(242,205,0,.45); }
+  .sticky-actions__btn--primary:active { background: #e6c200; }
   .site-footer { padding-bottom: 5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -391,7 +399,7 @@ a:hover { color: var(--brown-dark); }
   .inspire__imagine p { opacity: 1; transform: none; }
 }
 @media print {
-  .mockup-ribbon, .site-header, .subnav, .sticky-give, .hero__actions, .level-filter, .level-filter__status, .btn { display: none !important; }
+  .mockup-ribbon, .site-header, .subnav, .sticky-actions, .hero__actions, .level-filter, .level-filter__status, .btn { display: none !important; }
   .section { padding: 1.5rem 0; }
   .inspire { background: none; color: var(--text); }
 }
