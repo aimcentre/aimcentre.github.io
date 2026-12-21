@@ -555,3 +555,18 @@ a:hover { color: var(--brown-dark); }
 .chart .chart__end--conf { fill: #8B4513; }
 .recognition__hint { margin: .2rem 0 0 1.6rem; }
 .recognition [hidden] { display: none; }
+
+/* ---------- Impact calculator on touch screens (phones and tablets) ----------
+   The results sit above the amount field and quick amounts, so neither the
+   thumb on a quick amount nor the on-screen keyboard covers them. */
+@media (pointer: coarse) {
+  .impact[open] { display: flex; flex-direction: column; }
+  .impact > * { flex-shrink: 0; }
+  .impact > h2, .impact > .fine, .impact > .tabs { order: 1; }
+  .impact__result, .impact__compare, .progress-bar--impact, .impact .legend--compact, .impact__extra { order: 2; }
+  .impact__input { order: 3; margin-top: .9rem; }
+  .impact__quick { order: 4; }
+  .impact [data-impact-pledge] { order: 5; margin-top: 0; }
+  /* While the keyboard is open, drop the bar and legend so the figures and field both fit. */
+  .impact.is-typing .progress-bar--impact, .impact.is-typing .legend--compact { display: none; }
+}

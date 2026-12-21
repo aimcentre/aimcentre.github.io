@@ -607,7 +607,38 @@
     $("[data-impact-pledge]", impact).disabled = added <= 0;
   }
 
-  $$("[data-impact-mode]", impact).forEach(t => t.addEventListener("click", () => { setImpactMode(t.dataset.impactMode); impactInput.focus(); impactInput.select(); }));
+  // On touch screens the keyboard opens only when the visitor taps the field:
+  // most people use the quick amounts, and the keyboard would cover the results.
+  const touch = matchMedia("(pointer: coarse)");
+  function focusImpactInput() {
+    if (touch.matches) return;
+    impactInput.focus();
+    impactInput.select();
+  }
+  // Keep the popup inside the part of the screen the keyboard leaves visible.
+  function fitImpactToKeyboard() {
+    const vv = window.visualViewport;
+    const typing = impact.open && touch.matches && document.activeElement === impactInput;
+    impact.classList.toggle("is-typing", typing);
+    const keyboard = typing && vv && window.innerHeight - vv.height > 120;
+    impact.style.top = keyboard ? vv.offsetTop + 8 + "px" : "";
+    impact.style.bottom = keyboard ? "auto" : "";
+    impact.style.marginTop = keyboard ? "0" : "";
+    impact.style.maxHeight = keyboard ? vv.height - 16 + "px" : "";
+  }
+  if (window.visualViewport) {
+    visualViewport.addEventListener("resize", fitImpactToKeyboard);
+    visualViewport.addEventListener("scroll", fitImpactToKeyboard);
+  }
+  impactInput.addEventListener("focus", fitImpactToKeyboard);
+  impactInput.addEventListener("blur", () => setTimeout(fitImpactToKeyboard, 50));
+  impact.addEventListener("close", fitImpactToKeyboard);
+  // "Done" on the phone keyboard closes it, showing the whole result again.
+  impactInput.addEventListener("keydown", e => {
+    if (e.key === "Enter" && touch.matches) { e.preventDefault(); impactInput.blur(); }
+  });
+
+  $$("[data-impact-mode]", impact).forEach(t => t.addEventListener("click", () => { setImpactMode(t.dataset.impactMode); focusImpactInput(); }));
   impactInput.addEventListener("input", updateImpact);
   $("[data-impact-quick]", impact).addEventListener("click", e => {
     const chip = e.target.closest("[data-amount]");
@@ -621,8 +652,7 @@
     const fromCard = btn.dataset.impact === "monthly" ? (parseFloat(padCustom.value) || (checked ? +checked.value : 0)) : 0;
     setImpactMode(btn.dataset.impact === "lump" ? "lump" : "monthly", fromCard);
     impact.showModal();
-    impactInput.focus();
-    impactInput.select();
+    focusImpactInput();
   }));
   $("[data-impact-pledge]", impact).addEventListener("click", () => {
     const amount = impactInput.value;
