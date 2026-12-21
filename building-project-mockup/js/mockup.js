@@ -396,7 +396,7 @@
   function updatePad() {
     const custom = parseFloat(padCustom.value);
     const checked = $('input[name="pad"]:checked');
-    const monthly = custom > 0 ? custom : (checked ? +checked.value : 50);
+    const monthly = custom > 0 ? custom : (checked ? +checked.value : 100);
     const totalGift = monthly * C.pad.termMonths;
     const tier = C.tiers.find(t => totalGift >= t.min);
     padResult.innerHTML = `${money(monthly)} a month for 3 years = <strong>${money(totalGift)}</strong><br>` +
