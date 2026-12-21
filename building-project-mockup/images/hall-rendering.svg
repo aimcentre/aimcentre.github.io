@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <title>Concept illustration of the community hall (placeholder for the 3D rendering)</title>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#7fa9c9"/>
+      <stop offset=".55" stop-color="#e9cfa6"/>
+      <stop offset="1" stop-color="#f6d9a3"/>
+    </linearGradient>
+    <linearGradient id="lawn" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#8aa45a"/>
+      <stop offset="1" stop-color="#5f7d3a"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f7efe2"/>
+      <stop offset="1" stop-color="#e3d4bd"/>
+    </linearGradient>
+    <linearGradient id="wallShade" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#e2d3bb"/>
+      <stop offset="1" stop-color="#cdb999"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#9c4f1c"/>
+      <stop offset="1" stop-color="#6e3311"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#fbe7b0"/>
+      <stop offset=".5" stop-color="#f2c770"/>
+      <stop offset="1" stop-color="#c98d3c"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff6d8"/>
+      <stop offset="1" stop-color="#fff6d8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1240" cy="300" r="220" fill="url(#sun)"/>
+  <!-- distant hills and trees -->
+  <path d="M0 560 Q200 500 420 540 T860 520 T1300 535 T1600 515 V640 H0Z" fill="#a7ae86" opacity=".7"/>
+  <path d="M0 590 Q260 545 520 575 T1040 560 T1600 570 V660 H0Z" fill="#8e9c6a" opacity=".85"/>
+
+  <!-- lawn -->
+  <rect y="620" width="1600" height="280" fill="url(#lawn)"/>
+
+  <!-- left wing -->
+  <rect x="300" y="470" width="330" height="170" fill="url(#wallShade)"/>
+  <polygon points="280,478 650,478 630,440 300,440" fill="url(#roof)"/>
+  <g fill="url(#glass)">
+    <rect x="330" y="510" width="60" height="90" rx="3"/><rect x="410" y="510" width="60" height="90" rx="3"/>
+    <rect x="490" y="510" width="60" height="90" rx="3"/><rect x="570" y="510" width="40" height="90" rx="3"/>
+  </g>
+
+  <!-- right wing (kitchen) -->
+  <rect x="970" y="470" width="330" height="170" fill="url(#wallShade)"/>
+  <polygon points="950,478 1320,478 1300,440 970,440" fill="url(#roof)"/>
+  <g fill="url(#glass)">
+    <rect x="990" y="510" width="40" height="90" rx="3"/><rect x="1050" y="510" width="60" height="90" rx="3"/>
+    <rect x="1130" y="510" width="60" height="90" rx="3"/><rect x="1210" y="510" width="60" height="90" rx="3"/>
+  </g>
+  <rect x="1240" y="410" width="22" height="34" fill="#8a7b66"/>
+
+  <!-- main hall -->
+  <rect x="610" y="400" width="380" height="240" fill="url(#wall)"/>
+  <!-- lower roof tier -->
+  <polygon points="570,410 1030,410 960,350 640,350" fill="url(#roof)"/>
+  <!-- upper roof tier -->
+  <rect x="680" y="300" width="240" height="52" fill="#efe3cf"/>
+  <g fill="#f2c770" opacity=".9"><rect x="700" y="312" width="36" height="28"/><rect x="752" y="312" width="36" height="28"/><rect x="812" y="312" width="36" height="28"/><rect x="864" y="312" width="36" height="28"/></g>
+  <polygon points="650,306 950,306 860,236 740,236" fill="url(#roof)"/>
+  <!-- finial -->
+  <rect x="796" y="206" width="8" height="32" fill="#d4a52a"/>
+  <circle cx="800" cy="200" r="9" fill="#e8bf3a"/>
+
+  <!-- entrance glazing and canopy -->
+  <rect x="680" y="440" width="240" height="200" fill="url(#glass)"/>
+  <g stroke="#7a5a35" stroke-width="4"><line x1="740" y1="440" x2="740" y2="640"/><line x1="800" y1="440" x2="800" y2="640"/><line x1="860" y1="440" x2="860" y2="640"/><line x1="680" y1="530" x2="920" y2="530"/></g>
+  <polygon points="650,470 950,470 930,452 670,452" fill="#5b2a0e"/>
+  <rect x="660" y="470" width="10" height="170" fill="#5b2a0e"/><rect x="930" y="470" width="10" height="170" fill="#5b2a0e"/>
+  <!-- dharma wheel above entrance -->
+  <g transform="translate(800 382)" stroke="#d4a52a" stroke-width="4" fill="none">
+    <circle r="18"/><circle r="4" fill="#d4a52a"/>
+    <path d="M0-18V18M-18 0H18M-12.7-12.7L12.7 12.7M-12.7 12.7L12.7-12.7" stroke-width="2.5"/>
+  </g>
+
+  <!-- path and steps -->
+  <polygon points="690,640 910,640 1060,900 540,900" fill="#d9cbb4"/>
+  <rect x="660" y="636" width="280" height="10" fill="#cbbb9f"/>
+
+  <!-- trees -->
+  <g>
+    <rect x="186" y="560" width="14" height="90" fill="#5a3d24"/><circle cx="193" cy="540" r="60" fill="#4f7a3a"/><circle cx="160" cy="570" r="40" fill="#5d8b44"/>
+    <rect x="1420" y="550" width="14" height="100" fill="#5a3d24"/><circle cx="1427" cy="525" r="70" fill="#4f7a3a"/><circle cx="1470" cy="560" r="44" fill="#5d8b44"/>
+    <circle cx="560" cy="650" r="30" fill="#6b9450"/><circle cx="1040" cy="650" r="30" fill="#6b9450"/>
+    <circle cx="470" cy="660" r="22" fill="#78a35a"/><circle cx="1130" cy="660" r="22" fill="#78a35a"/>
+  </g>
+  <!-- flower beds -->
+  <g fill="#e7b43a"><circle cx="600" cy="690" r="6"/><circle cx="620" cy="700" r="5"/><circle cx="985" cy="690" r="6"/><circle cx="1005" cy="700" r="5"/></g>
+</svg>

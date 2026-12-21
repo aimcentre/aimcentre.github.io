@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building Our Community Hall | Alberta Insight Meditation Centre (mockup)</title>
+  <meta name="description" content="Help build a community hall for meditation, Dhamma discussion, Sunday school and community events at the Alberta Insight Meditation Centre.">
+  <meta property="og:title" content="Building Our Community Hall">
+  <meta property="og:image" content="images/hall-rendering.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Lora:wght@400;600&family=Courgette&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="mockup-ribbon" role="note">
+  <strong>Draft mockup for committee review.</strong> All figures, names, dates and images are placeholders.
+  <button type="button" class="mockup-ribbon__close" aria-label="Hide this note">&times;</button>
+</div>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="#top">
+      <img src="images/logo.png" alt="" class="brand__logo">
+      <span class="brand__title">Alberta Insight Meditation Centre</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="#">Home</a>
+      <a href="#">Programs</a>
+      <a href="#">Calendar</a>
+      <a href="#">Teachings</a>
+      <a href="#">Gallery</a>
+      <a href="#" class="is-active" aria-current="page">Building Project</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Donate</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__image" role="img" aria-label="Concept illustration of the new community hall"></div>
+    <div class="hero__overlay">
+      <div class="container hero__content">
+        <p class="hero__eyebrow">The Community Hall Project</p>
+        <h1 id="hero-title" class="hero__title">Building a Home for Our Sangha</h1>
+        <p class="hero__lead">A hall for meditation, the Dhamma, our children and our community, built together, one gift at a time.</p>
+
+        <div class="hero__progress card-glass">
+          <div class="hero__progress-head">
+            <h2 class="hero__progress-title">3-year funding forecast</h2>
+            <span class="hero__target"><i class="fas fa-flag-checkered" aria-hidden="true"></i> Target completion: <strong data-bind="targetDate"></strong></span>
+          </div>
+
+          <div class="forecast">
+            <div class="forecast__item forecast__item--received">
+              <span class="forecast__label">Received to date</span>
+              <span class="forecast__value" data-bind="received"></span>
+              <span class="forecast__note">Savings plus one-time and monthly donations received so far</span>
+            </div>
+            <div class="forecast__item forecast__item--confirmed">
+              <span class="forecast__label">Confirmed forecast by <span data-bind="targetShort"></span></span>
+              <span class="forecast__value" data-bind="confirmedForecast"></span>
+              <span class="forecast__note">Received to date, plus monthly savings contributions and PAD donations still to come from signed-up donors</span>
+            </div>
+            <div class="forecast__item forecast__item--pledged">
+              <span class="forecast__label">Pledged forecast by <span data-bind="targetShort"></span></span>
+              <span class="forecast__value" data-bind="pledgedForecast"></span>
+              <span class="forecast__note">Confirmed forecast, plus new monthly pledges that are awaiting their first payment</span>
+            </div>
+          </div>
+
+          <div class="progress-bar progress-bar--hero" data-hero-bar></div>
+          <div class="hero__scale"><span>$0</span><span>Goal <strong data-bind="goal"></strong></span></div>
+          <p class="hero__meta"><span data-bind="pledgedPercent"></span> of the goal forecast by <span data-bind="targetDate"></span> · <span data-bind="padMembers"></span> families giving monthly, <span data-bind="pledgedMembers"></span> more pledged · Updated <span data-bind="lastUpdated"></span></p>
+        </div>
+
+        <div class="hero__actions">
+          <button type="button" class="btn btn--primary" data-give="monthly"><i class="fas fa-hand-holding-heart" aria-hidden="true"></i> Pledge now</button>
+          <button type="button" class="btn btn--light" data-impact><i class="fas fa-calculator" aria-hidden="true"></i> See your impact</button>
+          <button type="button" class="btn btn--ghost" data-campaign><i class="fas fa-people-group" aria-hidden="true"></i> Organize a campaign</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- In-page navigation -->
+  <nav class="subnav" aria-label="On this page">
+    <div class="container subnav__inner">
+      <a href="#why">Why</a>
+      <a href="#design">Design</a>
+      <a href="#budget">Budget</a>
+      <a href="#progress">Progress</a>
+      <a href="#support">Ways to give</a>
+      <a href="#donors">Donors</a>
+      <a href="#updates">Updates</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </nav>
+
+  <!-- ============ WHY ============ -->
+  <section id="why" class="section" aria-labelledby="why-title">
+    <div class="container">
+      <p class="section__eyebrow">Our objectives</p>
+      <h2 id="why-title" class="section__title">Why we are building</h2>
+      <p class="section__intro">Our programs have outgrown the space we have. Today we rent halls for our largest events, and our children's Sunday school shares rooms with other activities. A purpose-built community hall will give every part of our community a home.</p>
+
+      <div class="use-grid">
+        <article class="use-card">
+          <i class="fas fa-spa use-card__icon" aria-hidden="true"></i>
+          <h3>Meditation programs</h3>
+          <p>A calm, well-lit hall for daily sittings, weekend programs and retreats.</p>
+        </article>
+        <article class="use-card">
+          <i class="fas fa-book-open use-card__icon" aria-hidden="true"></i>
+          <h3>Dhamma discussions</h3>
+          <p>Room for talks, study groups and visiting teachers, with good sound for everyone.</p>
+        </article>
+        <article class="use-card">
+          <i class="fas fa-children use-card__icon" aria-hidden="true"></i>
+          <h3>Sunday school</h3>
+          <p>Safe, bright classrooms where children learn the Dhamma, language and culture.</p>
+        </article>
+        <article class="use-card">
+          <i class="fas fa-dharmachakra use-card__icon" aria-hidden="true"></i>
+          <h3>Major annual events</h3>
+          <p>Vesak, Kathina and other celebrations, with the whole community under one roof.</p>
+        </article>
+        <article class="use-card">
+          <i class="fas fa-kitchen-set use-card__icon" aria-hidden="true"></i>
+          <h3>Commercial kitchen</h3>
+          <p>A kitchen that meets Alberta health standards, for dāna meals and large events.</p>
+        </article>
+        <article class="use-card">
+          <i class="fas fa-people-group use-card__icon" aria-hidden="true"></i>
+          <h3>Open to the community</h3>
+          <p>A space for cultural, educational and wellness programs open to all our neighbours.</p>
+        </article>
+      </div>
+
+      <ul class="facts">
+        <li><span class="facts__num">[500]</span><span>seats in the main hall</span></li>
+        <li><span class="facts__num">[4]</span><span>Sunday school classrooms</span></li>
+        <li><span class="facts__num">[10,000]</span><span>square feet</span></li>
+        <li><span class="facts__num">100%</span><span>barrier-free access</span></li>
+      </ul>
+      <p class="placeholder-note">Figures in [brackets] are placeholders until the design is final.</p>
+    </div>
+  </section>
+
+  <!-- ============ DESIGN ============ -->
+  <section id="design" class="section section--tint" aria-labelledby="design-title">
+    <div class="container">
+      <p class="section__eyebrow">Construction plans</p>
+      <h2 id="design-title" class="section__title">The design</h2>
+      <p class="section__intro">Designed by a volunteer from our community. Select an image to enlarge it.</p>
+
+      <div class="gallery">
+        <button type="button" class="gallery__item gallery__item--wide" data-lightbox="images/hall-rendering.svg" data-caption="Exterior view (concept illustration; the 3D rendering will replace it)">
+          <img src="images/hall-rendering.svg" alt="Concept illustration of the hall exterior">
+          <span class="gallery__caption">Exterior view</span>
+        </button>
+        <button type="button" class="gallery__item" data-lightbox="images/floor-plan.svg" data-caption="Floor plan (indicative layout only)">
+          <img src="images/floor-plan.svg" alt="Indicative floor plan showing the main hall, kitchen, classrooms, lobby and washrooms">
+          <span class="gallery__caption">Floor plan</span>
+        </button>
+        <div class="gallery__item gallery__item--placeholder">
+          <i class="fas fa-image" aria-hidden="true"></i>
+          <span>Main hall interior<br><small>3D rendering to be supplied</small></span>
+        </div>
+        <div class="gallery__item gallery__item--placeholder">
+          <i class="fas fa-image" aria-hidden="true"></i>
+          <span>Commercial kitchen<br><small>3D rendering to be supplied</small></span>
+        </div>
+      </div>
+
+      <h3 class="subhead">Engineering drawings</h3>
+      <p class="badge badge--warn"><i class="fas fa-circle-info" aria-hidden="true"></i> Preliminary, subject to permit approval</p>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th scope="col">Sheet</th><th scope="col">Title</th><th scope="col">Revision</th><th scope="col">Date</th><th scope="col"><span class="visually-hidden">Download</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A-001</td><td>Site plan</td><td>Rev 0</td><td>[Date]</td><td><span class="link-disabled"><i class="fas fa-file-pdf" aria-hidden="true"></i> PDF to come</span></td></tr>
+            <tr><td>A-101</td><td>Main floor plan</td><td>Rev 0</td><td>[Date]</td><td><span class="link-disabled"><i class="fas fa-file-pdf" aria-hidden="true"></i> PDF to come</span></td></tr>
+            <tr><td>A-201</td><td>Building elevations</td><td>Rev 0</td><td>[Date]</td><td><span class="link-disabled"><i class="fas fa-file-pdf" aria-hidden="true"></i> PDF to come</span></td></tr>
+            <tr><td>S-101</td><td>Structural plan</td><td>Rev 0</td><td>[Date]</td><td><span class="link-disabled"><i class="fas fa-file-pdf" aria-hidden="true"></i> PDF to come</span></td></tr>
+            <tr><td>M-101</td><td>Mechanical and kitchen ventilation</td><td>Rev 0</td><td>[Date]</td><td><span class="link-disabled"><i class="fas fa-file-pdf" aria-hidden="true"></i> PDF to come</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BUDGET ============ -->
+  <section id="budget" class="section" aria-labelledby="budget-title">
+    <div class="container">
+      <p class="section__eyebrow">Project budget</p>
+      <h2 id="budget-title" class="section__title">What it will cost</h2>
+      <p class="section__intro">We are aiming for the project to cost about <strong>$1.2 million</strong>. Costs for each part will be added once estimates are ready. You can give towards the whole project, or sponsor one part of the building.</p>
+      <div class="parts" data-parts></div>
+    </div>
+  </section>
+
+  <!-- ============ PROGRESS ============ -->
+  <section id="progress" class="section section--tint" aria-labelledby="progress-title">
+    <div class="container">
+      <p class="section__eyebrow">Fundraising progress</p>
+      <h2 id="progress-title" class="section__title">How far we have come</h2>
+
+      <div class="stats">
+        <div class="stat stat--received"><span class="stat__label">Received</span><span class="stat__value" data-bind="chartReceived"></span><span class="stat__note">savings and monthly donations received so far</span></div>
+        <div class="stat stat--committed"><span class="stat__label">Projected by <span data-bind="targetShort"></span></span><span class="stat__value" data-bind="chartProjected"></span><span class="stat__note">amount expected based on current commitments</span></div>
+        <div class="stat stat--needed"><span class="stat__label">Still needed</span><span class="stat__value" data-bind="chartNeeded"></span><span class="stat__note">to reach the goal by <span data-bind="targetShort"></span>, after what is projected</span></div>
+      </div>
+
+      <div class="panel">
+        <div class="progress-bar progress-bar--large" data-progress-bar></div>
+        <ul class="legend">
+          <li><span class="swatch swatch--savings"></span>Savings</li>
+          <li><span class="swatch swatch--received"></span>Received since launch</li>
+          <li><span class="swatch swatch--committed"></span>Committed</li>
+          <li><span class="swatch swatch--needed"></span>Still needed</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <h3 class="panel__title" data-chart-title>Growth since launch</h3>
+          <div class="segmented" role="group" aria-label="Chart period">
+            <button type="button" class="segmented__btn is-active" aria-pressed="true" data-chart-view="history">Since launch</button>
+            <button type="button" class="segmented__btn" aria-pressed="false" data-chart-view="projection">Projection to <span data-bind="targetShort"></span></button>
+          </div>
+        </div>
+        <div class="chart" data-chart></div>
+        <ul class="legend" data-chart-legend></ul>
+        <details class="data-details">
+          <summary>Show the numbers</summary>
+          <div class="table-wrap" data-chart-table></div>
+        </details>
+      </div>
+
+      <div class="stream-grid" data-streams></div>
+
+      <div class="panel">
+        <h3 class="panel__title">Grant applications</h3>
+        <div class="table-wrap" data-grants></div>
+        <p class="placeholder-note">Grants count as committed only once approved, and as received only once paid.</p>
+      </div>
+
+      <p class="updated">Last updated <span data-bind="lastUpdated"></span>. Figures are updated monthly by the treasurer.</p>
+    </div>
+  </section>
+
+  <!-- ============ WAYS TO GIVE ============ -->
+  <section id="support" class="section" aria-labelledby="support-title">
+    <div class="container">
+      <p class="section__eyebrow">Funding options</p>
+      <h2 id="support-title" class="section__title">Ways to support the hall</h2>
+      <p class="section__intro">We begin with about <strong data-bind="openingSavings"></strong> of ABVA savings set aside for the hall. Together, we can build the rest.</p>
+
+      <div class="give-grid">
+        <article class="give-card">
+          <div class="give-card__head"><i class="fas fa-gem" aria-hidden="true"></i><h3>Major gift towards a part</h3></div>
+          <p>Choose a part of the building, such as the foundation, the kitchen or the meditation hall, and make a significant part of it yours.</p>
+          <ul class="ticks">
+            <li>Give in one payment, or in a few installments</li>
+            <li>See exactly what your gift builds</li>
+          </ul>
+          <a class="btn btn--outline" href="#budget">See the parts</a>
+        </article>
+
+        <article class="give-card give-card--featured">
+          <span class="give-card__flag">Most needed</span>
+          <div class="give-card__head"><i class="fas fa-calendar-check" aria-hidden="true"></i><h3>Monthly Building-fund Donors</h3></div>
+          <p>Commit a monthly gift for 3 years by pre-authorized debit. Small, steady gifts from many families add up to the largest part of the hall.</p>
+
+          <fieldset class="pad-calc">
+            <legend>Choose a monthly amount</legend>
+            <div class="pad-calc__options" role="radiogroup">
+              <label><input type="radio" name="pad" value="25"><span>$25</span></label>
+              <label><input type="radio" name="pad" value="50" checked><span>$50</span></label>
+              <label><input type="radio" name="pad" value="100"><span>$100</span></label>
+              <label><input type="radio" name="pad" value="250"><span>$250</span></label>
+            </div>
+            <label class="pad-calc__custom">Other amount <span class="input-prefix"><span>$</span><input type="number" min="5" step="5" inputmode="numeric" data-pad-custom placeholder="e.g. 75"></span></label>
+            <output class="pad-calc__result" data-pad-result aria-live="polite"></output>
+          </fieldset>
+          <div class="give-card__buttons">
+            <button type="button" class="btn btn--primary" data-give="monthly">Join the Circle</button>
+            <button type="button" class="btn btn--outline" data-impact="monthly"><i class="fas fa-calculator" aria-hidden="true"></i> See your impact</button>
+          </div>
+          <p class="fine">We never ask for bank details on this website. Our treasurer will send you the PAD agreement.</p>
+        </article>
+
+        <article class="give-card">
+          <div class="give-card__head"><i class="fas fa-landmark" aria-hidden="true"></i><h3>Grants</h3></div>
+          <p>We plan to apply to government and foundation grant programs. Many of them match the funds a community raises itself, so <strong>every dollar you give helps us unlock more</strong>.</p>
+          <ul class="ticks">
+            <li>Alberta Community Facility Enhancement Program (CFEP)</li>
+            <li>Community foundations and federal accessibility funding</li>
+            <li>Can you help? We welcome volunteer grant writers.</li>
+          </ul>
+          <a class="btn btn--outline" href="#contact">Offer your help</a>
+        </article>
+      </div>
+
+      <div class="other-ways">
+        <h3 class="subhead">Other ways to give</h3>
+        <ul class="other-ways__list">
+          <li><i class="fas fa-money-bill-transfer" aria-hidden="true"></i><span><strong>E-transfer</strong> to treasurer@abva.org, with "Hall" in the message</span></li>
+          <li><i class="fas fa-money-check" aria-hidden="true"></i><span><strong>Cheque</strong> payable to Alberta Buddhist Vihara Association, memo "Hall"</span></li>
+          <li><i class="fas fa-chart-line" aria-hidden="true"></i><span><strong>Gifts of shares</strong>, which can bring extra tax benefits</span></li>
+          <li><i class="fas fa-briefcase" aria-hidden="true"></i><span><strong>Employer matching</strong>: ask whether your employer matches gifts</span></li>
+          <li><i class="fas fa-helmet-safety" aria-hidden="true"></i><span><strong>In-kind help</strong> from trades, professionals and suppliers</span></li>
+          <li><i class="fas fa-people-group" aria-hidden="true"></i><span><strong>Organize a campaign</strong>: hold a fundraising event with your community group. <button type="button" class="link-button" data-campaign>Tell us about it</button></span></li>
+        </ul>
+        <p class="fine">Alberta Buddhist Vihara Association is a registered charity. Official donation receipts are issued for all eligible gifts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MOTIVATION ============ -->
+  <section class="inspire" aria-label="A reflection on giving">
+    <div class="container inspire__inner">
+      <blockquote class="inspire__quote">
+        <p>Those who plant groves and gardens, who build bridges, wells and shelters: their merit grows day and night.</p>
+        <footer>Vanaropa Sutta (SN 1.47), paraphrased. <em>The teachers will choose the final wording.</em></footer>
+      </blockquote>
+      <div class="inspire__imagine">
+        <p>Imagine your children learning the Dhamma here every Sunday.</p>
+        <p>Imagine Vesak with our whole community under one roof.</p>
+        <p>Imagine a quiet hall, ready for anyone who wishes to sit.</p>
+      </div>
+      <p class="inspire__cta"><span data-bind="padMembers"></span> families have already joined. Will you build it with us?</p>
+      <button type="button" class="btn btn--primary btn--large" data-give="one-time">Give to the hall</button>
+    </div>
+  </section>
+
+  <!-- ============ DONORS ============ -->
+  <section id="donors" class="section" aria-labelledby="donors-title">
+    <div class="container">
+      <p class="section__eyebrow">With gratitude</p>
+      <h2 id="donors-title" class="section__title">Our donors</h2>
+      <p class="section__intro">We thank every donor. Names appear only with the donor's permission, in alphabetical order within each tier. Amounts are never shown.</p>
+
+      <div class="filters" role="group" aria-label="Filter donors">
+        <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="one-time" aria-pressed="false">One-time</button>
+        <button type="button" class="chip" data-filter="monthly" aria-pressed="false">Monthly donors</button>
+        <button type="button" class="chip" data-filter="tribute" aria-pressed="false">In honour or memory</button>
+        <button type="button" class="chip" data-filter="committed" aria-pressed="false">Committed</button>
+      </div>
+
+      <div class="donor-wall" data-donor-wall></div>
+
+      <h3 class="subhead">Future commitments</h3>
+      <div class="table-wrap" data-commitments></div>
+    </div>
+  </section>
+
+  <!-- ============ UPDATES ============ -->
+  <section id="updates" class="section section--tint" aria-labelledby="updates-title">
+    <div class="container">
+      <p class="section__eyebrow">News</p>
+      <h2 id="updates-title" class="section__title">Progress updates</h2>
+      <div class="updates" data-updates></div>
+      <p class="center"><a class="btn btn--outline" href="#">See all updates</a></p>
+    </div>
+  </section>
+
+  <!-- ============ TIMELINE ============ -->
+  <section id="timeline" class="section" aria-labelledby="timeline-title">
+    <div class="container">
+      <p class="section__eyebrow">Milestones</p>
+      <h2 id="timeline-title" class="section__title">From plans to opening day</h2>
+      <ol class="timeline" data-timeline></ol>
+      <p class="placeholder-note">Dates are estimates and depend on fundraising, grants and permits.</p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="section section--tint" aria-labelledby="faq-title">
+    <div class="container container--narrow">
+      <p class="section__eyebrow">Questions</p>
+      <h2 id="faq-title" class="section__title">Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Will I get a tax receipt?</summary><p>Yes. ABVA is a registered charity and issues official donation receipts for eligible gifts. Monthly donors receive one receipt each year.</p></details>
+        <details><summary>How does the 3-year monthly commitment work?</summary><p>You choose a monthly amount. Our treasurer sends you a pre-authorized debit (PAD) agreement through our bank or giving platform. The gift is taken once a month for 36 months. We never collect bank details on this website.</p></details>
+        <details><summary>Can I change or stop my monthly gift?</summary><p>Yes. Contact the treasurer at any time to change the amount or stop. Your PAD agreement explains your rights to cancel.</p></details>
+        <details><summary>Can I give without my name being shown?</summary><p>Yes. Names are shown only if you say so. You can also be listed as "Anonymous", or give in honour or in memory of someone.</p></details>
+        <details><summary>Can I give shares instead of cash?</summary><p>Yes. Gifts of publicly traded shares can bring extra tax benefits. Please contact the treasurer before transferring.</p></details>
+        <details><summary>What if we raise more than we need?</summary><p>[Board to confirm.] Any surplus will go to furnishing and maintaining the hall.</p></details>
+        <details><summary>Can our group hold a fundraising event for the hall?</summary><p>Yes, and thank you. Use "Organize a campaign" to tell us about your event. The building committee will contact you to approve it before you use the centre's name, and to agree how donations and receipts will be handled.</p></details>
+        <details><summary>What if the project changes or is delayed?</summary><p>[Board to confirm.] We will report every change in the progress updates, and gifts stay with the building fund.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="section" aria-labelledby="contact-title">
+    <div class="container contact">
+      <div>
+        <p class="section__eyebrow">Get involved</p>
+        <h2 id="contact-title" class="section__title">Talk to the building committee</h2>
+        <p>Questions about a major gift, grants or in-kind help? We would be glad to hear from you.</p>
+        <ul class="contact__list">
+          <li><i class="fas fa-envelope" aria-hidden="true"></i> [building committee email]</li>
+          <li><i class="fas fa-phone" aria-hidden="true"></i> [contact number]</li>
+        </ul>
+      </div>
+      <form class="subscribe" data-mock-form>
+        <h3>Get project updates by email</h3>
+        <label for="sub-email">Email address</label>
+        <input id="sub-email" type="email" required placeholder="you@example.com">
+        <button type="submit" class="btn btn--primary">Subscribe</button>
+        <p class="fine" data-form-message hidden>Mockup only: nothing was sent.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div>
+      <div class="site-footer__title">Alberta Insight Meditation Centre</div>
+      <p>A place of peace, wisdom, and spiritual growth for all seekers.</p>
+    </div>
+    <div>
+      <div class="site-footer__heading">Links</div>
+      <a href="#">Home</a><br><a href="#">Programs</a><br><a href="#">About</a>
+    </div>
+    <div>
+      <div class="site-footer__heading">Contact Info</div>
+      <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> 26302 Township Road 514, Spruce Grove, AB T7Y 1C8</p>
+    </div>
+  </div>
+  <div class="site-footer__copy">&copy; 2026 Alberta Buddhist Vihara Association. All rights reserved.</div>
+</footer>
+
+<!-- Sticky give button on phones -->
+<button type="button" class="sticky-give" data-give="one-time"><i class="fas fa-hand-holding-heart" aria-hidden="true"></i> Give to the hall</button>
+
+<!-- ============ GIVE DIALOG ============ -->
+<dialog class="modal" id="give-dialog" aria-labelledby="give-title">
+  <form method="dialog" class="modal__close-form"><button class="modal__close" aria-label="Close">&times;</button></form>
+  <h2 id="give-title">Support the community hall</h2>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" class="tab" data-tab="one-time">One-time donation</button>
+    <button type="button" role="tab" class="tab" data-tab="monthly">Monthly, 3 years</button>
+    <button type="button" role="tab" class="tab" data-tab="part">Sponsor a part</button>
+  </div>
+
+  <form class="give-form" data-mock-form>
+    <div class="give-form__row" data-show-for="one-time part">
+      <label for="g-amount" data-amount-label>Amount</label>
+      <span class="input-prefix"><span>$</span><input id="g-amount" type="number" min="1" step="1" placeholder="500"></span>
+    </div>
+    <div class="give-form__row" data-show-for="monthly">
+      <label for="g-monthly">Monthly amount for 36 months</label>
+      <span class="input-prefix"><span>$</span><input id="g-monthly" type="number" min="5" step="5" placeholder="50"></span>
+      <output class="fine" data-monthly-total></output>
+    </div>
+    <div class="give-form__row" data-show-for="part">
+      <label for="g-part">Part of the building</label>
+      <select id="g-part" data-part-select></select>
+    </div>
+    <div class="give-form__row" data-part-other hidden>
+      <label for="g-part-other">Describe the part you would like to sponsor</label>
+      <textarea id="g-part-other" rows="3"></textarea>
+    </div>
+    <fieldset class="give-form__row pay-method" data-show-for="part">
+      <legend>How would you like to donate?</legend>
+      <div class="pay-method__options">
+        <label><input type="radio" name="schedule" value="once" checked> Donate once</label>
+        <label><input type="radio" name="schedule" value="installments"> Donate in installments</label>
+      </div>
+      <div class="installments" data-installments hidden>
+        <label for="g-inst-count">Number of installments</label>
+        <select id="g-inst-count">
+          <option>2</option><option selected>3</option><option>4</option><option>6</option><option>12</option>
+        </select>
+        <output class="installments__each" data-inst-each aria-live="polite"></output>
+        <p class="fine">We will contact you to discuss the payment dates.</p>
+      </div>
+    </fieldset>
+    <fieldset class="give-form__row pay-method" data-show-for="one-time part">
+      <legend>How will you send it?</legend>
+      <div class="pay-method__options">
+        <label><input type="radio" name="pay" value="etransfer" checked> E-transfer</label>
+        <label><input type="radio" name="pay" value="cheque"> Cheque</label>
+      </div>
+      <div class="instruction" data-pay="etransfer" aria-live="polite">
+        <p><i class="fas fa-money-bill-transfer" aria-hidden="true"></i> Send your donation by e-transfer to <strong>treasurer@abva.org</strong>.</p>
+      </div>
+      <div class="instruction" data-pay="cheque" hidden aria-live="polite">
+        <p><i class="fas fa-money-check" aria-hidden="true"></i> Make your cheque payable to <strong>Alberta Buddhist Vihara Association</strong>.</p>
+        <p>Mail or drop it off to:</p>
+        <address>Attention: Treasurer<br>Alberta Insight Meditation Centre<br>26302 Township Road 514<br>Spruce Grove, AB T7Y 1C8<br>Canada</address>
+      </div>
+    </fieldset>
+    <div class="give-form__grid">
+      <div class="give-form__row"><label for="g-name">Full name</label><input id="g-name" required autocomplete="name"></div>
+      <div class="give-form__row"><label for="g-email">Email</label><input id="g-email" type="email" required autocomplete="email"></div>
+      <div class="give-form__row"><label for="g-phone">Phone <span class="optional">(optional)</span></label><input id="g-phone" type="tel" autocomplete="tel"></div>
+    </div>
+
+    <fieldset class="give-form__row recognition">
+      <legend>How may we thank you on the donor wall?</legend>
+      <label><input type="radio" name="recog" value="named" checked> Show me as: <input type="text" class="inline-input" placeholder="e.g. Your name or your family" aria-label="Name to show"></label>
+      <label><input type="radio" name="recog" value="tribute"> In honour or memory of: <input type="text" class="inline-input" placeholder="Name" aria-label="Tribute name"></label>
+      <label><input type="radio" name="recog" value="anon"> List me as "Anonymous"</label>
+    </fieldset>
+
+    <p class="fine" data-show-for="monthly">You won't be asked for bank details here. We will send you the PAD agreement to sign.</p>
+    <button type="submit" class="btn btn--primary btn--block">Send my pledge</button>
+    <p class="form-message" data-form-message hidden><i class="fas fa-circle-check" aria-hidden="true"></i> Mockup only: nothing was sent. On the live site, the treasurer receives this pledge and you get a thank-you email.</p>
+  </form>
+</dialog>
+
+<!-- ============ ORGANIZE A CAMPAIGN ============ -->
+<dialog class="modal campaign" id="campaign-dialog" aria-labelledby="campaign-title">
+  <form method="dialog" class="modal__close-form"><button class="modal__close" aria-label="Close">&times;</button></form>
+  <h2 id="campaign-title">Organize a campaign for the hall</h2>
+  <p class="fine">Community groups can hold their own fundraising events for the hall. Tell us about your event. The building committee will contact you before you announce it.</p>
+
+  <form class="give-form" data-mock-form data-campaign-form>
+    <fieldset class="form-section">
+      <legend>About your group</legend>
+      <div class="give-form__grid give-form__grid--even">
+        <div class="give-form__row"><label for="c-contact">Contact person</label><input id="c-contact" required autocomplete="name"></div>
+        <div class="give-form__row"><label for="c-email">Email</label><input id="c-email" type="email" required autocomplete="email"></div>
+        <div class="give-form__row"><label for="c-phone">Phone</label><input id="c-phone" type="tel" required autocomplete="tel"></div>
+        <div class="give-form__row"><label for="c-group">Group or organization <span class="optional">(optional)</span></label><input id="c-group"></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="form-section">
+      <legend>About the event</legend>
+      <div class="give-form__row">
+        <label for="c-type">Type of event</label>
+        <select id="c-type">
+          <option>Dinner or food sale</option>
+          <option>Cultural show or concert</option>
+          <option>Walk, run or sports event</option>
+          <option>Auction or raffle</option>
+          <option>Bake or craft sale</option>
+          <option>Online campaign</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="give-form__row"><label for="c-desc">Description</label><textarea id="c-desc" rows="4" required placeholder="Briefly tell us what the event is, when and where it will be held, and who it is for"></textarea></div>
+    </fieldset>
+
+    <fieldset class="form-section">
+      <legend>Expected funds</legend>
+      <div class="give-form__grid give-form__grid--three">
+        <div class="give-form__row"><label for="c-gross">Revenue</label><span class="input-prefix"><span>$</span><input id="c-gross" type="number" min="0" step="1" data-campaign-gross></span></div>
+        <div class="give-form__row"><label for="c-costs">Costs</label><span class="input-prefix"><span>$</span><input id="c-costs" type="number" min="0" step="1" data-campaign-costs></span></div>
+        <div class="give-form__row"><label for="c-net">Anticipated net revenue</label><span class="input-prefix"><span>$</span><input id="c-net" type="number" min="0" step="1" required data-campaign-net></span></div>
+      </div>
+      <p class="fine" data-campaign-net-note>Enter revenue and costs to work out the net amount, or type the net amount directly.</p>
+    </fieldset>
+
+    <fieldset class="form-section checks">
+      <legend>How can ABVA help? <span class="optional">(choose any)</span></legend>
+      <label><input type="checkbox" checked> Announce the event to our community and on this page</label>
+      <label><input type="checkbox"> Issue official donation receipts for eligible donations</label>
+      <label><input type="checkbox"> Let us use the temple premises for the event</label>
+      <label><input type="checkbox" data-help-other> Something else</label>
+      <div class="give-form__row checks__other" data-help-other-box hidden>
+        <label for="c-help-other" class="visually-hidden">Describe the help you need</label>
+        <textarea id="c-help-other" rows="3" placeholder="Tell us what help you need"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset class="form-section checks">
+      <legend>Please confirm</legend>
+      <label><input type="checkbox" required> All net proceeds will go to the Alberta Buddhist Vihara Association building fund.</label>
+    </fieldset>
+
+    <p class="fine"><i class="fas fa-circle-info" aria-hidden="true"></i> Official tax receipts can be issued only for eligible donations made to, or via, ABVA. Tickets, meals and sale items usually can't be receipted. The committee will explain the rules for your event, as guided by Canada Revenue Agency regulations.</p>
+    <button type="submit" class="btn btn--primary btn--block">Submit campaign proposal</button>
+    <p class="form-message" data-form-message hidden><i class="fas fa-circle-check" aria-hidden="true"></i> Mockup only: nothing was sent. On the live site, the building committee receives this proposal and contacts the organizer.</p>
+  </form>
+</dialog>
+
+<!-- ============ IMPACT CALCULATOR ============ -->
+<dialog class="modal impact" id="impact-dialog" aria-labelledby="impact-title">
+  <form method="dialog" class="modal__close-form"><button class="modal__close" aria-label="Close">&times;</button></form>
+  <h2 id="impact-title">See the impact of your gift</h2>
+  <p class="fine">Try an amount to see how it would change our forecast for <span data-bind="targetDate"></span>. Nothing is saved or sent.</p>
+
+  <div class="tabs tabs--two" role="tablist" aria-label="Kind of gift">
+    <button type="button" role="tab" class="tab" data-impact-mode="monthly" aria-selected="true">Monthly (PAD)</button>
+    <button type="button" role="tab" class="tab" data-impact-mode="lump" aria-selected="false">One-time gift</button>
+  </div>
+
+  <div class="impact__input">
+    <label for="impact-amount" data-impact-label>Monthly amount</label>
+    <span class="input-prefix input-prefix--large"><span>$</span><input id="impact-amount" type="number" min="0" step="1" inputmode="decimal" placeholder="50" autocomplete="off"></span>
+    <span class="fine" data-impact-hint></span>
+  </div>
+  <div class="impact__quick" data-impact-quick aria-label="Quick amounts"></div>
+
+  <output class="impact__result" for="impact-amount" aria-live="polite" data-impact-result></output>
+
+  <div class="impact__compare">
+    <div class="impact__box">
+      <span class="impact__box-label">Pledged forecast now</span>
+      <strong data-impact-before></strong>
+      <span data-impact-before-pct></span>
+    </div>
+    <i class="fas fa-arrow-right impact__arrow" aria-hidden="true"></i>
+    <div class="impact__box impact__box--after">
+      <span class="impact__box-label">With your gift</span>
+      <strong data-impact-after></strong>
+      <span data-impact-after-pct></span>
+    </div>
+  </div>
+
+  <div class="progress-bar progress-bar--impact" data-impact-bar></div>
+  <ul class="legend legend--compact">
+    <li><span class="swatch swatch--received"></span>Received</li>
+    <li><span class="swatch swatch--committed"></span>Confirmed</li>
+    <li><span class="swatch swatch--pledged"></span>Pledged</li>
+    <li><span class="swatch swatch--yours"></span>Your gift</li>
+  </ul>
+
+  <p class="impact__extra" data-impact-extra></p>
+  <button type="button" class="btn btn--primary btn--block" data-impact-pledge>Pledge this amount</button>
+</dialog>
+
+<!-- Lightbox -->
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+  <form method="dialog"><button class="lightbox__close" aria-label="Close">&times;</button></form>
+  <img src="" alt="">
+  <p class="lightbox__caption"></p>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/mockup.js"></script>
+</body>
+</html>

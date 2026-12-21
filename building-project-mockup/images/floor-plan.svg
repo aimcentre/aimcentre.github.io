@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Lato, Arial, sans-serif">
+  <title>Indicative floor plan (placeholder)</title>
+  <rect width="800" height="560" fill="#fbf8f3"/>
+  <g stroke="#5b2a0e" stroke-width="6" fill="#fff">
+    <rect x="40" y="40" width="720" height="460"/>
+  </g>
+  <g stroke="#8B4513" stroke-width="3" fill="none">
+    <!-- main hall -->
+    <rect x="240" y="40" width="320" height="300" fill="#fdf3da"/>
+    <!-- classrooms -->
+    <rect x="40" y="40" width="200" height="140" fill="#eef4e6"/>
+    <rect x="40" y="180" width="200" height="140" fill="#eef4e6"/>
+    <rect x="40" y="320" width="200" height="180" fill="#eef4e6"/>
+    <!-- kitchen and storage -->
+    <rect x="560" y="40" width="200" height="200" fill="#f7e2cf"/>
+    <rect x="560" y="240" width="200" height="100" fill="#efeae2"/>
+    <!-- washrooms -->
+    <rect x="560" y="340" width="200" height="160" fill="#e4eef7"/>
+    <!-- lobby -->
+    <rect x="240" y="340" width="320" height="160" fill="#f6efe5"/>
+  </g>
+  <!-- doors -->
+  <g stroke="#fbf8f3" stroke-width="8">
+    <line x1="360" y1="500" x2="440" y2="500"/>
+    <line x1="370" y1="340" x2="430" y2="340"/>
+    <line x1="240" y1="400" x2="240" y2="440"/>
+    <line x1="560" y1="380" x2="560" y2="420"/>
+    <line x1="560" y1="120" x2="560" y2="170"/>
+  </g>
+  <g fill="#5b2a0e" text-anchor="middle">
+    <text x="400" y="180" font-size="24" font-weight="700">Main hall</text>
+    <text x="400" y="206" font-size="15">meditation and assembly · [500] seats</text>
+    <text x="140" y="115" font-size="17" font-weight="700">Classroom 1</text>
+    <text x="140" y="255" font-size="17" font-weight="700">Classroom 2</text>
+    <text x="140" y="415" font-size="17" font-weight="700">Classroom 3</text>
+    <text x="140" y="437" font-size="13">or library</text>
+    <text x="660" y="135" font-size="17" font-weight="700">Commercial</text>
+    <text x="660" y="157" font-size="17" font-weight="700">kitchen</text>
+    <text x="660" y="295" font-size="15" font-weight="700">Storage</text>
+    <text x="660" y="415" font-size="17" font-weight="700">Washrooms</text>
+    <text x="660" y="437" font-size="13">barrier-free</text>
+    <text x="400" y="425" font-size="20" font-weight="700">Lobby</text>
+    <text x="400" y="530" font-size="14">Main entrance</text>
+  </g>
+  <!-- shrine -->
+  <rect x="360" y="52" width="80" height="26" fill="#d4a52a"/>
+  <text x="400" y="70" font-size="12" fill="#5b2a0e" text-anchor="middle" font-weight="700">Shrine</text>
+  <text x="780" y="548" font-size="12" fill="#8a7b66" text-anchor="end">Indicative layout only, not to scale</text>
+</svg>
