@@ -339,7 +339,7 @@
         <p>Imagine a quiet hall, ready for anyone who wishes to sit.</p>
       </div>
       <p class="inspire__cta"><span data-bind="padMembers"></span> families have already joined. Will you build it with us?</p>
-      <button type="button" class="btn btn--primary btn--large" data-give="one-time">Give to the hall</button>
+      <button type="button" class="btn btn--primary btn--large" data-give="monthly">Give to the hall</button>
     </div>
   </section>
 
@@ -472,11 +472,11 @@
   <form class="give-form" data-mock-form>
     <div class="give-form__row" data-show-for="one-time part">
       <label for="g-amount" data-amount-label>Amount</label>
-      <span class="input-prefix"><span>$</span><input id="g-amount" type="number" min="1" step="1" placeholder="500"></span>
+      <span class="input-prefix"><span>$</span><input id="g-amount" type="number" min="1" step="1" placeholder="e.g. 500"></span>
     </div>
     <div class="give-form__row" data-show-for="monthly">
       <label for="g-monthly">Monthly amount for 36 months</label>
-      <span class="input-prefix"><span>$</span><input id="g-monthly" type="number" min="5" step="5" placeholder="100"></span>
+      <span class="input-prefix"><span>$</span><input id="g-monthly" type="number" min="5" step="5" placeholder="e.g. 100"></span>
       <output class="fine" data-monthly-total></output>
     </div>
     <div class="give-form__row" data-show-for="part">
@@ -608,17 +608,17 @@
 <!-- ============ IMPACT CALCULATOR ============ -->
 <dialog class="modal impact" id="impact-dialog" aria-labelledby="impact-title">
   <form method="dialog" class="modal__close-form"><button class="modal__close" aria-label="Close">&times;</button></form>
-  <h2 id="impact-title">See the impact of your gift</h2>
+  <h2 id="impact-title">See the impact of your donation</h2>
   <p class="fine">Try an amount to see how it would change our forecast for <span data-bind="targetDate"></span>. Nothing is saved or sent.</p>
 
-  <div class="tabs tabs--two" role="tablist" aria-label="Kind of gift">
+  <div class="tabs tabs--two" role="tablist" aria-label="Kind of donation">
     <button type="button" role="tab" class="tab" data-impact-mode="monthly" aria-selected="true">Monthly (PAD)</button>
-    <button type="button" role="tab" class="tab" data-impact-mode="lump" aria-selected="false">One-time gift</button>
+    <button type="button" role="tab" class="tab" data-impact-mode="lump" aria-selected="false">One-time donation</button>
   </div>
 
   <div class="impact__input">
     <label for="impact-amount" data-impact-label>Monthly amount</label>
-    <span class="input-prefix input-prefix--large"><span>$</span><input id="impact-amount" type="number" min="0" step="1" inputmode="decimal" placeholder="50" autocomplete="off"></span>
+    <span class="input-prefix input-prefix--large"><span>$</span><input id="impact-amount" type="number" min="0" step="1" inputmode="decimal" placeholder="e.g. 100" autocomplete="off"></span>
     <span class="fine" data-impact-hint></span>
   </div>
   <div class="impact__quick" data-impact-quick aria-label="Quick amounts"></div>
@@ -633,7 +633,7 @@
     </div>
     <i class="fas fa-arrow-right impact__arrow" aria-hidden="true"></i>
     <div class="impact__box impact__box--after">
-      <span class="impact__box-label">With your gift</span>
+      <span class="impact__box-label">With your donation</span>
       <strong data-impact-after></strong>
       <span data-impact-after-pct></span>
     </div>
@@ -644,7 +644,7 @@
     <li><span class="swatch swatch--received"></span>Received</li>
     <li><span class="swatch swatch--committed"></span>Confirmed</li>
     <li><span class="swatch swatch--pledged"></span>Pledged</li>
-    <li><span class="swatch swatch--yours"></span>Your gift</li>
+    <li><span class="swatch swatch--yours"></span>Your donation</li>
   </ul>
 
   <p class="impact__extra" data-impact-extra></p>

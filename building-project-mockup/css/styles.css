@@ -442,6 +442,10 @@ a:hover { color: var(--brown-dark); }
 .input-prefix--large input { font-size: 1.6rem; width: 10rem; padding: .4rem .6rem; font-family: var(--font-head); }
 .input-prefix--large > span { font-size: 1.3rem; }
 .impact__quick { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0 1rem; }
+.amount-chip { border: 1px solid var(--line); background: #fff; padding: .4rem .95rem; border-radius: 999px; cursor: pointer; font: 700 .9rem var(--font-body); color: var(--muted); transition: background .15s, color .15s, border-color .15s; }
+.amount-chip:hover { border-color: var(--brown); color: var(--brown); }
+.amount-chip.is-active { background: var(--brown); color: #fff; border-color: var(--brown); }
+.amount-chip:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .impact__result { display: block; background: var(--tint); border-radius: 8px; padding: .8rem 1rem; margin-bottom: 1rem; min-height: 3.2rem; }
 .impact__added { color: var(--green); font-size: 1.15rem; }
 .impact__compare { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .8rem; margin-bottom: 1rem; }
@@ -473,8 +477,30 @@ a:hover { color: var(--brown-dark); }
   .forecast__label { font-size: .75rem; }
   .forecast__value { font-size: 1.1rem; }
   .hero__meta { order: 4; margin-top: .5rem; font-size: .82rem; }
-  .impact__compare { grid-template-columns: 1fr; }
-  .impact__arrow { transform: rotate(90deg); justify-self: center; }
+  /* Impact calculator on phones: compact, so "Pledge this amount" shows without scrolling. */
+  .modal.impact { padding: 1.1rem 1rem 1rem; width: 96vw; max-height: 96dvh; }
+  .impact h2 { font-size: 1.25rem; margin: 0 0 .7rem; padding-right: 2.6rem; }
+  .impact .modal__close { top: .7rem; right: .7rem; width: 2.2rem; height: 2.2rem; }
+  .impact > .fine:first-of-type, .impact__extra { display: none; }
+  .impact .tabs { margin-bottom: .7rem; }
+  .impact .tab { padding: .45rem .3rem; }
+  .impact__input { flex-wrap: nowrap; gap: .6rem; justify-content: center; }
+  .impact__input label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .impact .input-prefix--large { flex: 0 0 50%; }
+  .impact .input-prefix--large input { font-size: 1.3rem; width: 100%; padding: .3rem .5rem; }
+  .impact__input .fine { display: none; }
+  .impact__quick { flex-wrap: nowrap; gap: .3rem; margin: .6rem 0 .7rem; }
+  .impact__quick .amount-chip { flex: 1; padding: .35rem .2rem; font-size: .8rem; }
+  .impact__result { padding: .55rem .75rem; margin-bottom: .7rem; min-height: 0; font-size: .9rem; }
+  .impact__added { font-size: 1rem; }
+  .impact__compare { gap: .4rem; margin-bottom: .6rem; }
+  .impact__box { padding: .45rem .6rem; }
+  .impact__box-label { font-size: .66rem; letter-spacing: .04em; }
+  .impact__box strong { font-size: 1.15rem; }
+  .impact__box span:last-child { font-size: .75rem; }
+  .impact__arrow { font-size: 1rem; }
+  .impact .legend--compact { gap: .2rem .8rem; font-size: .74rem; margin-top: .4rem; }
+  .impact [data-impact-pledge] { margin-top: .8rem; }
 }
 
 /* ---------- Organize a campaign ---------- */

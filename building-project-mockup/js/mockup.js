@@ -141,14 +141,14 @@
   });
 
   // Hero bar: received, then confirmed PADs to come, then pledged PADs to come.
-  // `extra` is the visitor's own gift from the impact calculator.
+  // `extra` is the visitor's own donation from the impact calculator.
   function forecastBar(bar, extra, animate) {
     const segs = [
       { cls: "received",  value: received,           label: "Received to date" },
       { cls: "committed", value: savingsToCome + confirmedPadToCome, label: "Savings contributions and confirmed monthly donations to come" },
       { cls: "pledged",   value: pledgedPadToCome,   label: "Pledged monthly donations to come" }
     ];
-    if (extra > 0) segs.push({ cls: "yours", value: extra, label: "Your gift", min: 0.8 });
+    if (extra > 0) segs.push({ cls: "yours", value: extra, label: "Your donation", min: 0.8 });
     bar.setAttribute("role", "img");
     bar.setAttribute("aria-label", `${money(pledgedForecast + (extra || 0))} forecast by ${targetLabel}, of a ${money(C.goal)} goal.`);
     bar.innerHTML = segs.map(sg => {
@@ -474,6 +474,8 @@
   function setTab(name) {
     $$(".tab", dialog).forEach(t => t.setAttribute("aria-selected", t.dataset.tab === name));
     $$("[data-show-for]", dialog).forEach(el => { el.hidden = !el.dataset.showFor.split(" ").includes(name); });
+    // The one-time and sponsor tabs share the amount box: sponsoring a part is a major gift.
+    $("#g-amount").placeholder = name === "part" ? "e.g. 5,000" : "e.g. 500";
   }
   $$(".tab", dialog).forEach(t => t.addEventListener("click", () => { setTab(t.dataset.tab); updatePartOther(); updateInstallments(); }));
   document.addEventListener("click", e => {
@@ -556,18 +558,21 @@
   const impact = $("#impact-dialog");
   const impactInput = $("#impact-amount");
   const quickAmounts = { monthly: [25, 50, 100, 250], lump: [500, 1000, 5000, 10000] };
+  // The calculator opens with an amount already in, so it shows a worked example at once.
+  const startAmounts = { monthly: 100, lump: 1000 };
   let impactMode = "monthly";
 
-  function setImpactMode(mode) {
+  function setImpactMode(mode, start) {
     impactMode = mode;
+    impactInput.value = start || startAmounts[mode];
     $$("[data-impact-mode]", impact).forEach(t => t.setAttribute("aria-selected", t.dataset.impactMode === mode));
     $("[data-impact-label]", impact).textContent = mode === "monthly" ? "Monthly amount" : "One-time amount";
     $("[data-impact-hint]", impact).textContent = mode === "monthly"
       ? `a month, for ${monthsToTarget} months starting ${monthName(firstNewMonth)}`
       : "given once, before the target date";
-    impactInput.placeholder = mode === "monthly" ? "50" : "1000";
+    impactInput.placeholder = mode === "monthly" ? "e.g. 100" : "e.g. 1,000";
     $("[data-impact-quick]", impact).innerHTML = quickAmounts[mode]
-      .map(a => `<button type="button" class="chip" data-amount="${a}">${money(a)}${mode === "monthly" ? "/mo" : ""}</button>`).join("");
+      .map(a => `<button type="button" class="amount-chip" data-amount="${a}">${money(a)}${mode === "monthly" ? "/mo" : ""}</button>`).join("");
     updateImpact();
   }
 
@@ -593,8 +598,8 @@
       extra.textContent = "";
     } else {
       result.innerHTML = impactMode === "monthly"
-        ? `Your <strong>${money(amount)} a month</strong> adds <strong class="impact__added">${money(added)}</strong> by ${targetLabel} (${months} monthly gifts).`
-        : `Your gift of <strong>${money(amount)}</strong> adds <strong class="impact__added">${money(added)}</strong> to the forecast.`;
+        ? `Your <strong>${money(amount)} a month</strong> adds <strong class="impact__added">${money(added)}</strong> by ${targetLabel} (${months} monthly donations).`
+        : `Your donation of <strong>${money(amount)}</strong> adds <strong class="impact__added">${money(added)}</strong> to the forecast.`;
       const families = 50;
       extra.innerHTML = `That is <strong>${(Math.min(added, gap) / Math.max(gap, 1) * 100).toFixed(1)}%</strong> of the ${money(gap)} still needed. ` +
         `If ${families} families gave the same, together you would add <strong>${money(added * families)}</strong>.`;
@@ -602,7 +607,7 @@
     $("[data-impact-pledge]", impact).disabled = added <= 0;
   }
 
-  $$("[data-impact-mode]", impact).forEach(t => t.addEventListener("click", () => { impactInput.value = ""; setImpactMode(t.dataset.impactMode); impactInput.focus(); }));
+  $$("[data-impact-mode]", impact).forEach(t => t.addEventListener("click", () => { setImpactMode(t.dataset.impactMode); impactInput.focus(); impactInput.select(); }));
   impactInput.addEventListener("input", updateImpact);
   $("[data-impact-quick]", impact).addEventListener("click", e => {
     const chip = e.target.closest("[data-amount]");
@@ -611,9 +616,13 @@
     updateImpact();
   });
   $$("[data-impact]").forEach(btn => btn.addEventListener("click", () => {
-    setImpactMode(btn.dataset.impact === "lump" ? "lump" : "monthly");
+    // From the monthly donors card, start with the amount chosen there.
+    const checked = $('input[name="pad"]:checked');
+    const fromCard = btn.dataset.impact === "monthly" ? (parseFloat(padCustom.value) || (checked ? +checked.value : 0)) : 0;
+    setImpactMode(btn.dataset.impact === "lump" ? "lump" : "monthly", fromCard);
     impact.showModal();
     impactInput.focus();
+    impactInput.select();
   }));
   $("[data-impact-pledge]", impact).addEventListener("click", () => {
     const amount = impactInput.value;
