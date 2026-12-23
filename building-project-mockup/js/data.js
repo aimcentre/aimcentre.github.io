@@ -67,13 +67,15 @@ window.CAMPAIGN = {
   parts: [
     { name: "Building foundation",                cost: null, raised: 0,     icon: "fa-trowel-bricks",     naming: false },
     { name: "Building shell and structure",       cost: null, raised: 0,     icon: "fa-building",          naming: false },
+    { name: "Roof",                               cost: null, raised: 0,     icon: "fa-house-chimney",     naming: false },
     { name: "Main meditation and assembly hall",  cost: null, raised: 30000, icon: "fa-people-roof",       naming: true },
     { name: "Commercial kitchen",                 cost: null, raised: 68000, icon: "fa-kitchen-set",       naming: true },
     { name: "Washrooms and accessibility",        cost: null,  raised: 7000,  icon: "fa-wheelchair",        naming: true },
-    { name: "Stage, classrooms, and sound", cost: null, raised: 22500, icon: "fa-microphone-lines",             naming: false },
+    { name: "Stage",                              cost: null, raised: 7500,  icon: "fa-microphone-lines",  naming: false },
+    { name: "Classrooms",                         cost: null, raised: 7500,  icon: "fa-chalkboard-user",   naming: false },
+    { name: "Sounds",                             cost: null, raised: 7500,  icon: "fa-volume-high",       naming: false },
     { name: "Landscaping and parking",            cost: null,  raised: 0,     icon: "fa-tree",              naming: false },
-    { name: "Professional fees and permits",      cost: null,  raised: 0,     icon: "fa-compass-drafting",  naming: false },
-    { name: "Contingency",                        cost: null,  raised: 0,     icon: "fa-shield-halved",     naming: false }
+    { name: "Professional fees and permits",      cost: null,  raised: 0,     icon: "fa-compass-drafting",  naming: false }
   ],
 
   // Recognition tiers, based on a donor's total gifts and commitments to the building
@@ -96,7 +98,7 @@ window.CAMPAIGN = {
     { name: "In memory of a beloved mother",  tier: "pillar",      type: "tribute",  part: "Main meditation and assembly hall" },
     { name: "Donor Family K",                 tier: "pillar",      type: "monthly" },
     { name: "Donor Family D",                 tier: "builder",     type: "monthly" },
-    { name: "Donor E",                        tier: "builder",     type: "one-time", part: "Stage, classrooms, and sound" },
+    { name: "Donor E",                        tier: "builder",     type: "one-time", part: "Classrooms" },
     { name: "Donor Family F",                 tier: "builder",     type: "monthly" },
     { name: "Donor L",                        tier: "builder",     type: "monthly",  listing: "name-only" },
     { name: "Anonymous",                      tier: "builder",     type: "one-time" },

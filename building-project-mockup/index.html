@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Building Our Community Hall | Alberta Insight Meditation Centre (mockup)</title>
-  <meta name="description" content="Help build a community hall for meditation, Dhamma discussion, Sunday school and community events at the Alberta Insight Meditation Centre.">
+  <meta name="description" content="Help build a community hall for meditation, Dhamma discussion, children's programs and community events at the Alberta Insight Meditation Centre.">
   <meta property="og:title" content="Building Our Community Hall">
   <meta property="og:image" content="images/hall-rendering.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +51,7 @@
     <div class="hero__overlay">
       <div class="container hero__content">
         <p class="hero__eyebrow">The Community Hall Project</p>
-        <h1 id="hero-title" class="hero__title">Building Together, for our Future</h1>
+        <h1 id="hero-title" class="hero__title">Growing Together. Building for Generations</h1>
         <p class="hero__lead">A hall for meditation, Dhamma teaching, our children's programs, and our community.</p>
 
         <div class="hero__progress card-glass">
@@ -64,7 +64,7 @@
             <div class="forecast__item forecast__item--received">
               <span class="forecast__label">Received<span class="desk-only"> to date</span></span>
               <span class="forecast__value" data-bind="received"></span>
-              <span class="forecast__note">Savings plus one-time and monthly donations received so far</span>
+              <span class="forecast__note">Savings, one-time donations, and monthly and major donations received so far</span>
             </div>
             <div class="forecast__item forecast__item--confirmed">
               <span class="forecast__label">Confirmed<span class="desk-only"> forecast by <span data-bind="targetShort"></span></span></span>
@@ -112,7 +112,7 @@
     <div class="container">
       <p class="section__eyebrow">Our objectives</p>
       <h2 id="why-title" class="section__title">Why we are building</h2>
-      <p class="section__intro">Our programs have outgrown the space we have. Today we rent halls for our largest events, and our children's Sunday school shares rooms with other activities. A purpose-built community hall will give every part of our community a home.</p>
+      <p class="section__intro">Our programs have outgrown the space we have. Today we rent halls for our largest events, and our Sunday children's program shares rooms with other activities. A purpose-built community hall will give every part of our community a home.</p>
 
       <div class="use-grid">
         <article class="use-card">
@@ -127,7 +127,7 @@
         </article>
         <article class="use-card">
           <i class="fas fa-children use-card__icon" aria-hidden="true"></i>
-          <h3>Sunday school</h3>
+          <h3>Sunday children's program</h3>
           <p>Safe, bright classrooms where children learn the Dhamma, language and culture.</p>
         </article>
         <article class="use-card">
@@ -145,11 +145,18 @@
           <h3>Open to the community</h3>
           <p>A space for cultural, educational and wellness programs open to all our neighbours.</p>
         </article>
+        <article class="use-card use-card--wide">
+          <i class="fas fa-leaf use-card__icon" aria-hidden="true"></i>
+          <div>
+            <h3>A quieter home for the Bhantes</h3>
+            <p>As programs move to the community hall, the main building and living area stay peaceful, so the Bhantes can maintain their practice.</p>
+          </div>
+        </article>
       </div>
 
       <ul class="facts">
         <li><span class="facts__num">500</span><span>seats in the main hall</span></li>
-        <li><span class="facts__num">4</span><span>Sunday school classrooms</span></li>
+        <li><span class="facts__num">4</span><span>classrooms for the Sunday children's program</span></li>
         <li><span class="facts__num">10,000</span><span>square feet</span></li>
         <li><span class="facts__num">100%</span><span>barrier-free access</span></li>
       </ul>
@@ -221,9 +228,9 @@
       <h2 id="progress-title" class="section__title">How far we have come</h2>
 
       <div class="stats">
-        <div class="stat stat--received"><span class="stat__label">Received</span><span class="stat__value" data-bind="chartReceived"></span><span class="stat__note">savings and monthly donations received so far</span></div>
-        <div class="stat stat--committed"><span class="stat__label">Projected by <span data-bind="targetShort"></span></span><span class="stat__value" data-bind="chartProjected"></span><span class="stat__note">amount expected based on current commitments</span></div>
-        <div class="stat stat--needed"><span class="stat__label">Still needed</span><span class="stat__value" data-bind="chartNeeded"></span><span class="stat__note">to reach the goal by <span data-bind="targetShort"></span>, after what is projected</span></div>
+        <div class="stat stat--received"><span class="stat__label">Received</span><span class="stat__value" data-bind="chartReceived"></span><span class="stat__note">Savings, one-time donations, and monthly and major donations received so far</span></div>
+        <div class="stat stat--committed"><span class="stat__label">Projected by <span data-bind="targetShort"></span></span><span class="stat__value" data-bind="chartProjected"></span><span class="stat__note">Amount expected based on current commitments</span></div>
+        <div class="stat stat--needed"><span class="stat__label">Still needed</span><span class="stat__value" data-bind="chartNeeded"></span><span class="stat__note">To reach our goal by <span data-bind="targetShort"></span>, beyond the projected amount</span></div>
       </div>
 
       <div class="panel">
@@ -583,10 +590,11 @@
     </fieldset>
 
     <fieldset class="form-section checks">
-      <legend>How can ABVA help? <span class="optional">(choose any)</span></legend>
-      <label><input type="checkbox" checked> Announce the event to our community and on this page</label>
+      <legend>What support would you like to discuss? <span class="optional">(choose any)</span></legend>
+      <p class="fine">The support we can offer depends on the type of event and our fundraising policy. We will go over the options with you.</p>
+      <label><input type="checkbox"> Help spreading the word, where our policy allows</label>
       <label><input type="checkbox"> Issue official donation receipts for eligible donations</label>
-      <label><input type="checkbox"> Let us use the temple premises for the event</label>
+      <label><input type="checkbox"> Advice on a suitable venue</label>
       <label><input type="checkbox" data-help-other> Something else</label>
       <div class="give-form__row checks__other" data-help-other-box hidden>
         <label for="c-help-other" class="visually-hidden">Describe the help you need</label>
@@ -600,6 +608,7 @@
     </fieldset>
 
     <p class="fine"><i class="fas fa-circle-info" aria-hidden="true"></i> Official tax receipts can be issued only for eligible donations made to, or via, ABVA. Tickets, meals and sale items usually can't be receipted. The committee will explain the rules for your event, as guided by Canada Revenue Agency regulations.</p>
+    <p class="campaign__wait">Please wait for our confirmation before announcing the event.</p>
     <button type="submit" class="btn btn--primary btn--block">Submit campaign proposal</button>
     <p class="form-message" data-form-message hidden><i class="fas fa-circle-check" aria-hidden="true"></i> Mockup only: nothing was sent. On the live site, the president receives this proposal and contacts the organizer.</p>
   </form>

@@ -127,6 +127,12 @@ a:hover { color: var(--brown-dark); }
 .use-card__icon { font-size: 1.6rem; color: var(--brown); background: var(--gold-soft); width: 3.2rem; height: 3.2rem; display: grid; place-items: center; border-radius: 50%; margin-bottom: .9rem; }
 .use-card h3 { font-size: 1.2rem; margin-bottom: .3rem; }
 .use-card p { margin: 0; color: #555; }
+/* Full-width card, so an odd one out does not sit alone in the last row. */
+.use-card--wide { grid-column: 1 / -1; }
+@media (min-width: 681px) {
+  .use-card--wide { display: flex; align-items: center; gap: 1.2rem; }
+  .use-card--wide .use-card__icon { flex: none; margin-bottom: 0; }
+}
 .facts { list-style: none; padding: 0; margin: 2.5rem 0 .5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; text-align: center; }
 .facts li { padding: 1rem; border-top: 3px solid var(--gold); }
 .facts__num { display: block; font-family: var(--font-head); font-size: 2rem; color: var(--brown); font-weight: 600; }
@@ -512,6 +518,8 @@ a:hover { color: var(--brown-dark); }
 .give-form__grid--three .input-prefix input { width: 100%; }
 .give-form textarea { font: inherit; padding: .65rem .8rem; border: 1px solid #cfc6ba; border-radius: 8px; width: 100%; resize: vertical; }
 .checks { gap: .35rem; }
+.checks > .fine { margin: 0 0 .3rem; }
+.campaign__wait { margin: 0; font-weight: 700; }
 .checks label { display: flex; gap: .55rem; align-items: flex-start; font-size: .95rem; }
 .checks input { margin-top: .3rem; }
 .link-button { background: none; border: 0; padding: 0; color: var(--brown); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
