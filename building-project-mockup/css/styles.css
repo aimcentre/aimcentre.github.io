@@ -217,6 +217,7 @@ a:hover { color: var(--brown-dark); }
 .give-card__head i { font-size: 1.4rem; color: var(--brown); }
 .give-card__head h3 { margin: 0; font-size: 1.3rem; }
 .give-card .btn { align-self: flex-start; }
+.give-note { margin: 1rem 0 0; font-size: .95rem; color: var(--muted); }
 .ticks { list-style: none; padding: 0; margin: 0; }
 .ticks li { padding-left: 1.6rem; position: relative; margin: .3rem 0; font-size: .97rem; }
 .ticks li::before { content: "\f00c"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: 0; color: var(--green); }
@@ -235,8 +236,16 @@ a:hover { color: var(--brown-dark); }
 .input-prefix > span { padding: 0 .6rem; color: var(--muted); background: #f4efe8; align-self: stretch; display: grid; place-items: center; }
 .input-prefix input { border: 0; padding: .5rem; width: 7rem; font: inherit; }
 .other-ways { margin-top: 1rem; }
-.other-ways__list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: .8rem 1.5rem; }
+/* Two highlighted cards side by side, then the shorter options in two columns. */
+.other-ways__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.help-card { background: var(--tint); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: var(--radius); padding: 1.4rem; display: flex; flex-direction: column; gap: .8rem; }
+.help-card p { margin: 0; }
+.help-card h4 { margin: 0; font-size: 1.2rem; }
+.help-card .btn { align-self: flex-start; margin-top: auto; }
+.other-ways__more { margin: 1.8rem 0 .8rem; font-size: 1.2rem; }
+.other-ways__list { list-style: none; margin: 0 0 1.3rem; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 2rem; }
 .other-ways__list li { display: flex; gap: .8rem; align-items: flex-start; }
+.other-ways > .fine { margin-top: 1.3rem; }
 .other-ways__list i { color: var(--brown); margin-top: .3rem; width: 1.3rem; text-align: center; }
 
 /* ---------- Inspiration band ---------- */
@@ -470,6 +479,7 @@ a:hover { color: var(--brown-dark); }
 
 .mob-only { display: none; }
 @media (max-width: 680px) {
+  .other-ways__grid, .other-ways__list { grid-template-columns: 1fr; }
   .desk-only { display: none; }
   .mob-only { display: inline; }
   /* Hero forecast on phones: one heading line, bar first, then three compact figures. */

@@ -554,6 +554,22 @@
   }));
   campaign.addEventListener("click", e => { if (e.target === campaign) campaign.close(); });
 
+  /* ---------- Offer your help ---------- */
+  // One form for grants and the other ways to help. data-offer="grants" ticks that choice.
+  const offer = $("#offer-dialog");
+  const offerChoices = $$('input[name="offer"]', offer);
+  function checkOfferChoice() {   // at least one way to help is required
+    offerChoices[0].setCustomValidity(offerChoices.some(c => c.checked) ? "" : "Please choose at least one way to help.");
+  }
+  offerChoices.forEach(c => c.addEventListener("change", checkOfferChoice));
+  $$("[data-offer]").forEach(btn => btn.addEventListener("click", () => {
+    offerChoices.forEach(c => { c.checked = c.value === btn.dataset.offer; });
+    checkOfferChoice();
+    $("[data-form-message]", offer).hidden = true;
+    offer.showModal();
+  }));
+  offer.addEventListener("click", e => { if (e.target === offer) offer.close(); });
+
   /* ---------- Impact calculator ---------- */
   const impact = $("#impact-dialog");
   const impactInput = $("#impact-amount");
@@ -566,7 +582,7 @@
     impactMode = mode;
     impactInput.value = start || startAmounts[mode];
     $$("[data-impact-mode]", impact).forEach(t => t.setAttribute("aria-selected", t.dataset.impactMode === mode));
-    $("[data-impact-label]", impact).textContent = mode === "monthly" ? "Monthly amount" : "One-time amount";
+    $("[data-impact-label]", impact).textContent = mode === "monthly" ? "Monthly amount" : "Donation amount";
     $("[data-impact-hint]", impact).textContent = mode === "monthly"
       ? `a month, for ${monthsToTarget} months starting ${monthName(firstNewMonth)}`
       : "given once, before the target date";

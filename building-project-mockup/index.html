@@ -274,13 +274,14 @@
 
       <div class="give-grid">
         <article class="give-card">
-          <div class="give-card__head"><i class="fas fa-gem" aria-hidden="true"></i><h3>Major gift towards a part</h3></div>
-          <p>Choose a part of the building, such as the foundation, the kitchen or the meditation hall, and make a significant part of it yours.</p>
+          <div class="give-card__head"><i class="fas fa-cake-candles" aria-hidden="true"></i><h3>Give on a special occasion</h3></div>
+          <p>Celebrate and remember the meaningful days in your life with a gift to the hall, whenever they come around.</p>
           <ul class="ticks">
-            <li>Give in one payment, or in a few installments</li>
-            <li>See exactly what your gift builds</li>
+            <li>Birthdays, anniversaries and new beginnings</li>
+            <li>Dāna offerings, sharing merit with departed family and friends</li>
+            <li>Or any day you feel inspired to give</li>
           </ul>
-          <a class="btn btn--outline" href="#budget">See the parts</a>
+          <button type="button" class="btn btn--outline" data-give="one-time">Give for an occasion</button>
         </article>
 
         <article class="give-card give-card--featured">
@@ -300,34 +301,47 @@
             <output class="pad-calc__result" data-pad-result aria-live="polite"></output>
           </fieldset>
           <div class="give-card__buttons">
-            <button type="button" class="btn btn--primary" data-give="monthly">Join the Circle</button>
+            <button type="button" class="btn btn--primary" data-give="monthly">Become a monthly donor</button>
             <button type="button" class="btn btn--outline" data-impact="monthly"><i class="fas fa-calculator" aria-hidden="true"></i> See your impact</button>
           </div>
           <p class="fine">We never ask for bank details on this website. Our treasurer will send you the PAD agreement.</p>
         </article>
 
         <article class="give-card">
-          <div class="give-card__head"><i class="fas fa-landmark" aria-hidden="true"></i><h3>Grants</h3></div>
-          <p>We plan to apply to government and foundation grant programs. Many of them match the funds a community raises itself, so <strong>every dollar you give helps us unlock more</strong>.</p>
+          <div class="give-card__head"><i class="fas fa-gem" aria-hidden="true"></i><h3>Major gift towards a part</h3></div>
+          <p>Choose a part of the building, such as the foundation, the kitchen or the meditation hall, and make a significant part of it yours.</p>
           <ul class="ticks">
-            <li>Alberta Community Facility Enhancement Program (CFEP)</li>
-            <li>Community foundations and federal accessibility funding</li>
-            <li>Can you help? We welcome volunteer grant writers.</li>
+            <li>Give in one payment, or in a few installments</li>
+            <li>See exactly what your gift builds</li>
           </ul>
-          <a class="btn btn--outline" href="#contact">Offer your help</a>
+          <a class="btn btn--outline" href="#budget">See the parts</a>
         </article>
       </div>
+      <p class="give-note"><i class="fas fa-circle-info" aria-hidden="true"></i> Special occasion and major gifts can be sent by e-transfer or cheque. Monthly gifts are by pre-authorized debit.</p>
 
       <div class="other-ways">
-        <h3 class="subhead">Other ways to give</h3>
+        <h3 class="subhead">Other ways to help</h3>
+        <div class="other-ways__grid">
+          <article class="help-card">
+            <div class="give-card__head"><i class="fas fa-people-group" aria-hidden="true"></i><h4>Organize a campaign</h4></div>
+            <p>Bring your friends, family or community group together for the hall. Dinners, cultural shows, walks and bake sales all help, and we will guide you along the way.</p>
+            <button type="button" class="btn btn--outline" data-campaign>Plan a campaign</button>
+          </article>
+          <article class="help-card">
+            <div class="give-card__head"><i class="fas fa-landmark" aria-hidden="true"></i><h4>Help us win grants</h4></div>
+            <p>Many programs match what a community raises, so a strong application can multiply every gift. If you have experience in writing, budgeting or research, we would love your help.</p>
+            <p class="fine">Programs we are exploring include the Alberta Community Facility Enhancement Program (CFEP), community foundations and federal accessibility funding. Suggestions for others are welcome.</p>
+            <button type="button" class="btn btn--outline" data-offer="grants">Help with grants</button>
+          </article>
+        </div>
+        <h4 class="other-ways__more">More ways to help</h4>
         <ul class="other-ways__list">
-          <li><i class="fas fa-money-bill-transfer" aria-hidden="true"></i><span><strong>E-transfer</strong> to treasurer@abva.org, with "Hall" in the message</span></li>
-          <li><i class="fas fa-money-check" aria-hidden="true"></i><span><strong>Cheque</strong> payable to Alberta Buddhist Vihara Association, memo "Hall"</span></li>
+          <li><i class="fas fa-hands-helping" aria-hidden="true"></i><span><strong>Volunteer your time and skills</strong>: events, meals and outreach, and hands-on work such as painting, landscaping, trades and other technical work</span></li>
+          <li><i class="fas fa-helmet-safety" aria-hidden="true"></i><span><strong>In-kind help</strong>: donated materials or professional services from trades and suppliers</span></li>
           <li><i class="fas fa-chart-line" aria-hidden="true"></i><span><strong>Gifts of shares</strong>, which can bring extra tax benefits</span></li>
           <li><i class="fas fa-briefcase" aria-hidden="true"></i><span><strong>Employer matching</strong>: ask whether your employer matches gifts</span></li>
-          <li><i class="fas fa-helmet-safety" aria-hidden="true"></i><span><strong>In-kind help</strong> from trades, professionals and suppliers</span></li>
-          <li><i class="fas fa-people-group" aria-hidden="true"></i><span><strong>Organize a campaign</strong>: hold a fundraising event with your community group. <button type="button" class="link-button" data-campaign>Tell us about it</button></span></li>
         </ul>
+        <button type="button" class="btn btn--outline" data-offer>Let us know how you can help</button>
         <p class="fine">Alberta Buddhist Vihara Association is a registered charity. Official donation receipts are issued for all eligible gifts.</p>
       </div>
     </div>
@@ -410,6 +424,7 @@
         <details><summary>Can I give without my name being shown?</summary><p>Yes. Names are shown only if you say so. You can also be listed as "Anonymous", give in honour or in memory of someone, or ask for your name to be shown without linking it to a donor tier.</p></details>
         <details><summary>Can I give shares instead of cash?</summary><p>Yes. Gifts of publicly traded shares can bring extra tax benefits. Please contact the treasurer before transferring.</p></details>
         <details><summary>What if we raise more than we need?</summary><p>Any surplus will go to furnishing and maintaining the hall.</p></details>
+        <details><summary>Can I help by volunteering?</summary><p>Yes, and thank you. We will need volunteers at every stage, from events and meals to painting, landscaping and technical work. Tell us how you would like to help, and we will contact you when the time comes.</p></details>
         <details><summary>Can our group hold a fundraising event for the hall?</summary><p>Yes, and thank you. Use "Organize a campaign" to tell us about your event. We will contact you to discuss how we can assist your effort.</p></details>
         <details><summary>What if the project changes or is delayed?</summary><p>We will report every change in the progress updates, and gifts stay with the building fund.</p></details>
       </div>
@@ -422,7 +437,7 @@
       <div>
         <p class="section__eyebrow">Get involved</p>
         <h2 id="contact-title" class="section__title">Talk to our president</h2>
-        <p>Questions about the project, a major gift, grants or in-kind help? We would be glad to hear from you.</p>
+        <p>Questions about the project, a major gift, grants, in-kind help or volunteering? We would be glad to hear from you.</p>
         <ul class="contact__list">
           <li><i class="fas fa-user" aria-hidden="true"></i> VJ Liyanaarachchi, President</li>
           <li><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:president@abva.org">president@abva.org</a></li>
@@ -471,7 +486,7 @@
   <form method="dialog" class="modal__close-form"><button class="modal__close" aria-label="Close">&times;</button></form>
   <h2 id="give-title">Support the community hall</h2>
   <div class="tabs" role="tablist">
-    <button type="button" role="tab" class="tab" data-tab="one-time">One-time donation</button>
+    <button type="button" role="tab" class="tab" data-tab="one-time">Give any time</button>
     <button type="button" role="tab" class="tab" data-tab="monthly">Monthly, 3 years</button>
     <button type="button" role="tab" class="tab" data-tab="part">Sponsor a part</button>
   </div>
@@ -516,10 +531,10 @@
         <label><input type="radio" name="pay" value="cheque"> Cheque</label>
       </div>
       <div class="instruction" data-pay="etransfer" aria-live="polite">
-        <p><i class="fas fa-money-bill-transfer" aria-hidden="true"></i> Send your donation by e-transfer to <strong>treasurer@abva.org</strong>.</p>
+        <p><i class="fas fa-money-bill-transfer" aria-hidden="true"></i> Send your donation by e-transfer to <strong>treasurer@abva.org</strong>, with <strong>"Hall"</strong> in the message.</p>
       </div>
       <div class="instruction" data-pay="cheque" hidden aria-live="polite">
-        <p><i class="fas fa-money-check" aria-hidden="true"></i> Make your cheque payable to <strong>Alberta Buddhist Vihara Association</strong>.</p>
+        <p><i class="fas fa-money-check" aria-hidden="true"></i> Make your cheque payable to <strong>Alberta Buddhist Vihara Association</strong>, with <strong>"Hall"</strong> on the memo line.</p>
         <p>Mail or drop it off to:</p>
         <address>Attention: Treasurer<br>Alberta Insight Meditation Centre<br>26302 Township Road 514<br>Spruce Grove, AB T7Y 1C8<br>Canada</address>
       </div>
@@ -614,6 +629,36 @@
   </form>
 </dialog>
 
+<!-- ============ OFFER YOUR HELP ============ -->
+<!-- Opened by "Help with grants" (Grants ticked) and "Let us know how you can help" (nothing ticked). -->
+<dialog class="modal" id="offer-dialog" aria-labelledby="offer-title">
+  <form method="dialog" class="modal__close-form"><button class="modal__close" aria-label="Close">&times;</button></form>
+  <h2 id="offer-title">Offer your help</h2>
+  <p class="fine">Thank you for thinking of the hall. Tell us how you would like to help, and we will contact you.</p>
+
+  <form class="give-form" data-mock-form data-offer-form>
+    <fieldset class="form-section checks">
+      <legend>I would like to help with <span class="optional">(choose any)</span></legend>
+      <label><input type="checkbox" name="offer" value="grants"> Grants: writing, budgeting or research</label>
+      <label><input type="checkbox" name="offer" value="volunteer"> Volunteering my time and skills</label>
+      <label><input type="checkbox" name="offer" value="in-kind"> In-kind help: materials or professional services</label>
+      <label><input type="checkbox" name="offer" value="shares"> Gifts of shares</label>
+      <label><input type="checkbox" name="offer" value="matching"> Employer matching</label>
+    </fieldset>
+    <div class="give-form__row">
+      <label for="o-message">Tell us a little more <span class="optional">(optional)</span></label>
+      <textarea id="o-message" rows="3" placeholder="e.g. your skills or experience, and when you are available"></textarea>
+    </div>
+    <div class="give-form__grid">
+      <div class="give-form__row"><label for="o-name">Full name</label><input id="o-name" required autocomplete="name"></div>
+      <div class="give-form__row"><label for="o-email">Email</label><input id="o-email" type="email" required autocomplete="email"></div>
+      <div class="give-form__row"><label for="o-phone">Phone <span class="optional">(optional)</span></label><input id="o-phone" type="tel" autocomplete="tel"></div>
+    </div>
+    <button type="submit" class="btn btn--primary btn--block">Send my offer</button>
+    <p class="form-message" data-form-message hidden><i class="fas fa-circle-check" aria-hidden="true"></i> Mockup only: nothing was sent. On the live site, the president receives this offer and you get a thank-you email.</p>
+  </form>
+</dialog>
+
 <!-- ============ IMPACT CALCULATOR ============ -->
 <dialog class="modal impact" id="impact-dialog" aria-labelledby="impact-title">
   <form method="dialog" class="modal__close-form"><button class="modal__close" aria-label="Close">&times;</button></form>
@@ -622,7 +667,7 @@
 
   <div class="tabs tabs--two" role="tablist" aria-label="Kind of donation">
     <button type="button" role="tab" class="tab" data-impact-mode="monthly" aria-selected="true">Monthly (PAD)</button>
-    <button type="button" role="tab" class="tab" data-impact-mode="lump" aria-selected="false">One-time donation</button>
+    <button type="button" role="tab" class="tab" data-impact-mode="lump" aria-selected="false">Give any time</button>
   </div>
 
   <div class="impact__input">
