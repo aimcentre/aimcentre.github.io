@@ -71,12 +71,22 @@ a:hover { color: var(--brown-dark); }
 /* ---------- Hero ---------- */
 .hero { position: relative; min-height: 640px; display: grid; color: #fff; overflow: hidden; }
 .hero__image { position: absolute; inset: 0; background: url("../images/hall-rendering.svg") center 60% / cover no-repeat; }
-.hero__overlay { position: relative; display: flex; align-items: flex-end; background: linear-gradient(180deg, rgba(30,15,5,.05) 0%, rgba(30,15,5,.25) 40%, rgba(30,15,5,.78) 100%); padding: 6rem 0 3rem; }
+/* The shade sits behind the text, not the whole image, and is dark enough (80%) to keep
+   white and gold text readable over any photo, even a white one.
+   Desktop: solid across the text column (680px), then fading to show the image on the right. */
+.hero__overlay { --hero-text-end: calc(max(1.25rem, 50% - 570px) + 680px); position: relative; display: flex; align-items: flex-end; background: linear-gradient(90deg, rgba(30,15,5,.8) 0, rgba(30,15,5,.8) var(--hero-text-end), rgba(30,15,5,.1) calc(var(--hero-text-end) + 340px)); padding: 6rem 0 3rem; }
+.hero__content { position: relative; }
+/* Tablets and phones: the text fills the width, so the shade starts just above it and the image shows on top. */
+@media (max-width: 992px) {
+  .hero__overlay { background: none; }
+  .hero__content::before { content: ""; position: absolute; inset: -5rem -100vw -3rem; background: linear-gradient(180deg, rgba(30,15,5,0) 0, rgba(30,15,5,.8) 4.5rem); }
+  .hero__content > * { position: relative; }
+}
 .hero__eyebrow { text-transform: uppercase; letter-spacing: .15em; font-size: .85rem; font-weight: 700; color: var(--gold); margin: 0 0 .5rem; }
-.hero__title { font-family: var(--font-accent); color: #fff; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 400; text-shadow: 0 2px 12px rgba(0,0,0,.4); margin-bottom: .3em; }
+.hero__title { font-family: var(--font-accent); color: #fff; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 400; max-width: 680px; text-shadow: 0 2px 12px rgba(0,0,0,.4); margin-bottom: .3em; }
 .hero__lead { font-size: 1.25rem; max-width: 40rem; margin: 0 0 1.5rem; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
-.card-glass { background: rgba(20,10,3,.55); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius); padding: 1.1rem 1.3rem; max-width: 640px; }
-.hero__meta { margin: .6rem 0 0; font-size: .9rem; opacity: .9; }
+.card-glass { background: rgba(20,10,3,.88); border: 1px solid rgba(255,255,255,.22); border-radius: var(--radius); padding: 1.1rem 1.3rem; max-width: 640px; }
+.hero__meta { margin: .6rem 0 0; font-size: .92rem; color: #f3ece3; }
 .hero__actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.4rem; }
 
 /* ---------- Progress bar ---------- */
@@ -184,7 +194,7 @@ a:hover { color: var(--brown-dark); }
 /* ---------- Progress section ---------- */
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.2rem; }
 .stat { background: #fff; border-radius: var(--radius); padding: 1.3rem; border-top: 5px solid var(--c-received); box-shadow: 0 1px 3px rgba(0,0,0,.05); }
-.stat--committed { border-top-color: var(--c-committed); }
+.stat--promised { border-top-color: var(--c-pledged); }
 .stat--needed { border-top-color: #bfb4a6; }
 .stat__label { display: block; text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; font-weight: 700; color: var(--muted); }
 .stat__value { display: block; font-family: var(--font-head); font-size: 2.1rem; color: var(--brown); font-weight: 600; }
@@ -420,7 +430,7 @@ a:hover { color: var(--brown-dark); }
 }
 
 /* ---------- Hero forecast panel ---------- */
-.hero__progress { max-width: 760px; }
+.hero__progress { max-width: 680px; }
 .hero__progress-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .3rem 1rem; margin-bottom: .8rem; }
 .hero__progress-title { font-family: var(--font-body); color: #fff; font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; margin: 0; }
 .hero__target { font-size: .95rem; }
@@ -431,13 +441,15 @@ a:hover { color: var(--brown-dark); }
 .forecast__item--received { border-left-color: #c96f2b; }
 .forecast__item--confirmed { border-left-color: var(--c-committed); }
 .forecast__item--pledged { border-left-color: var(--c-pledged); }
-.forecast__label { font-size: .82rem; font-weight: 700; opacity: .9; }
+.forecast__label { font-size: .9rem; font-weight: 700; color: #fff; }
+/* "to date" / "forecast by ..." on its own line in every column, so the figures line up. */
+@media (min-width: 681px) { .forecast__label > .desk-only { display: block; font-weight: 400; color: #f3ece3; } }
 .forecast__value { font-family: var(--font-head); font-size: 1.75rem; font-weight: 600; color: #fff; line-height: 1.2; }
 .forecast__item--pledged .forecast__value { color: var(--gold); }
-.forecast__note { font-size: .76rem; opacity: .75; line-height: 1.35; }
+.forecast__note { font-size: .875rem; color: #f3ece3; line-height: 1.4; }
 .progress-bar--hero { height: 18px; background: rgba(255,255,255,.85); }
 .progress-bar--hero .progress-bar__seg--received { background: #c96f2b; }
-.hero__scale { display: flex; justify-content: space-between; font-size: .78rem; opacity: .8; margin-top: .25rem; }
+.hero__scale { display: flex; justify-content: space-between; font-size: .875rem; color: #f3ece3; margin-top: .25rem; }
 .btn--ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.8); }
 .btn--ghost:hover { background: rgba(255,255,255,.15); color: #fff; }
 
@@ -490,9 +502,9 @@ a:hover { color: var(--brown-dark); }
   .forecast { order: 3; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: .8rem 0 0; }
   .forecast__item { padding-left: .5rem; border-left-width: 3px; }
   .forecast__note { display: none; }
-  .forecast__label { font-size: .75rem; }
+  .forecast__label { font-size: .85rem; }
   .forecast__value { font-size: 1.1rem; }
-  .hero__meta { order: 4; margin-top: .5rem; font-size: .82rem; }
+  .hero__meta { order: 4; margin-top: .5rem; font-size: .9rem; }
   /* Impact calculator on phones: compact, so "Pledge this amount" shows without scrolling. */
   .modal.impact { padding: 1.1rem 1rem 1rem; width: 96vw; max-height: 96dvh; }
   .impact h2 { font-size: 1.25rem; margin: 0 0 .7rem; padding-right: 2.6rem; }

@@ -245,11 +245,11 @@
   }
   // "How far we have come" blocks use the same figures as the chart.
   const chartNow = C.history[C.history.length - 1].received;
-  const chartProjected = projection[projection.length - 1].projConfirmed;
+  const chartPromised = projection[projection.length - 1].projPledged;   // same as the hero promised forecast
   const chartBinds = {
     chartReceived: money(chartNow),
-    chartProjected: money(chartProjected),
-    chartNeeded: money(Math.max(0, C.goal - chartProjected))
+    chartPromised: money(chartPromised),
+    chartNeeded: money(Math.max(0, C.goal - chartPromised))
   };
   $$("[data-bind]").forEach(el => { const v = chartBinds[el.dataset.bind]; if (v !== undefined) el.textContent = v; });
   let chartView = "history";
