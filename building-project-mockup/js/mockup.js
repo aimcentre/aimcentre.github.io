@@ -146,7 +146,7 @@
     const segs = [
       { cls: "received",  value: received,           label: "Received to date" },
       { cls: "committed", value: savingsToCome + confirmedPadToCome, label: "Savings contributions and confirmed monthly donations to come" },
-      { cls: "pledged",   value: pledgedPadToCome,   label: "Pledged monthly donations to come" }
+      { cls: "pledged",   value: pledgedPadToCome,   label: "Promised monthly donations to come" }
     ];
     if (extra > 0) segs.push({ cls: "yours", value: extra, label: "Your donation", min: 0.8 });
     bar.setAttribute("role", "img");
