@@ -104,7 +104,19 @@
   const targetShort = new Date(C.targetDate + "-15").toLocaleDateString("en-CA", { month: "short", year: "numeric" });
   const pct1 = v => (Math.round(pct(v) * 10) / 10).toFixed(1) + "%";
 
+  // Estimated donation tax credit for one year's gifts, if the donor gives nothing elsewhere.
+  const tax = C.taxCredits;
+  const taxCredit = yearly => Math.min(yearly, tax.threshold) * tax.lowRate + Math.max(0, yearly - tax.threshold) * tax.highRate;
+  const afterTaxMonthly = monthly => (monthly * 12 - taxCredit(monthly * 12)) / 12;
+  const wholePct = v => Math.round(v * 100) + "%";
+
   const binds = {
+    taxYear: tax.year,
+    taxThreshold: money(tax.threshold),
+    taxLowRate: wholePct(tax.lowRate),
+    taxHighRate: wholePct(tax.highRate),
+    taxExample: money(tax.exampleYearly),
+    taxExampleCredit: money(taxCredit(tax.exampleYearly)),
     goal: money(C.goal),
     totalRaised: money(total),
     percent: Math.round(pct(total)) + "%",
@@ -400,11 +412,45 @@
     const totalGift = monthly * C.pad.termMonths;
     const tier = C.tiers.find(t => totalGift >= t.min);
     padResult.innerHTML = `${money(monthly)} a month for 3 years = <strong>${money(totalGift)}</strong><br>` +
-      `<span class="fine">That earns a place in the <em>${tier.name}</em> tier.</span>`;
+      `<span class="pad-calc__tax">After tax credits, it could cost you about <b>${money(afterTaxMonthly(monthly))} a month</b>. <button type="button" class="help-link" aria-controls="tax-help" aria-expanded="${!$("#tax-help").hidden}">How?</button></span>` +
+      `<span class="fine">Your ${money(totalGift)} earns a place in the <em>${tier.name}</em> tier.</span>`;
   }
   $$('input[name="pad"]').forEach(r => r.addEventListener("change", () => { padCustom.value = ""; updatePad(); }));
   padCustom.addEventListener("input", () => { if (padCustom.value) $$('input[name="pad"]').forEach(r => { r.checked = false; }); updatePad(); });
   updatePad();
+
+  /* ---------- Tax credits ---------- */
+  // "How?" in the monthly calculator opens a small help popup under the link.
+  // It closes with its X, "How?" again or Escape, but not on clicks elsewhere.
+  const taxHelp = $("#tax-help");
+  const helpLink = () => $(".help-link", padResult);   // rebuilt whenever the amount changes
+  function placeTaxHelp() {
+    const link = helpLink().getBoundingClientRect(), page = document.documentElement.clientWidth;
+    const origin = taxHelp.offsetParent.getBoundingClientRect(), border = taxHelp.offsetParent;
+    const width = Math.min(352, page - 32);
+    const left = Math.max(16, Math.min(link.left + link.width / 2 - width / 2, page - width - 16));
+    taxHelp.style.width = width + "px";
+    taxHelp.style.left = left - origin.left - border.clientLeft + "px";
+    taxHelp.style.top = link.bottom + 8 - origin.top - border.clientTop + "px";
+  }
+  function setTaxHelp(open) {
+    taxHelp.hidden = !open;
+    helpLink().setAttribute("aria-expanded", open);
+    if (open) { placeTaxHelp(); taxHelp.scrollIntoView({ block: "nearest" }); }
+  }
+  padResult.addEventListener("click", e => { if (e.target.closest(".help-link")) setTaxHelp(taxHelp.hidden); });
+  $("[data-tax-help-close]").addEventListener("click", () => { setTaxHelp(false); helpLink().focus(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !taxHelp.hidden) { setTaxHelp(false); helpLink().focus(); } });
+  window.addEventListener("resize", () => { if (!taxHelp.hidden) placeTaxHelp(); });
+  // The tax panel's link opens the full answer in the FAQ.
+  document.addEventListener("click", e => {
+    if (!e.target.closest("[data-tax-link]")) return;
+    e.preventDefault();
+    const answer = $("#faq-tax");
+    answer.open = true;
+    answer.scrollIntoView({ block: "center" });
+    $("summary", answer).focus({ preventScroll: true });
+  });
 
   /* ---------- Donor wall ---------- */
   // One alphabetical list of names. The scale picks the lowest tier to show:
@@ -439,7 +485,7 @@
   const helpBtn = $("[data-level-help]"), helpPanel = $("[data-level-help-panel]");
   const setHelp = open => { helpPanel.hidden = !open; helpBtn.setAttribute("aria-expanded", open); };
   helpBtn.addEventListener("click", () => setHelp(helpPanel.hidden));
-  document.addEventListener("click", e => { if (!e.target.closest(".level-help")) setHelp(false); });
+  $("[data-level-help-close]").addEventListener("click", () => { setHelp(false); helpBtn.focus(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !helpPanel.hidden) { setHelp(false); helpBtn.focus(); } });
 
   // Give form: "name only" means nothing when listed as Anonymous.
@@ -470,6 +516,7 @@
     </li>`).join("");
 
   /* ---------- Give dialog ---------- */
+  // No popup on this page closes on a click outside it, so nobody loses a half-filled form.
   const dialog = $("#give-dialog");
   function setTab(name) {
     $$(".tab", dialog).forEach(t => t.setAttribute("aria-selected", t.dataset.tab === name));
@@ -499,12 +546,24 @@
       updateMonthlyTotal();
     }
     $("[data-form-message]", dialog).hidden = true;
+    $("[data-tax-hint]", dialog).open = false;
     dialog.showModal();
   });
   // E-transfer or cheque: show only the matching instruction.
   $$('input[name="pay"]', dialog).forEach(r => r.addEventListener("change", () => {
     $$("[data-pay]", dialog).forEach(el => { el.hidden = el.dataset.pay !== r.value; });
   }));
+  // Tax credit estimate under the amount. "How?" expands in place, so the popup stays open.
+  // Hidden with no amount, and for installments: the credit depends on the years they fall in.
+  function updateTaxHint() {
+    const tab = $('#give-dialog .tab[aria-selected="true"]')?.dataset.tab;
+    const amount = parseFloat($(tab === "monthly" ? "#g-monthly" : "#g-amount").value) || 0;
+    const inst = tab === "part" && $('input[name="schedule"]:checked', dialog).value === "installments";
+    $("[data-tax-hint]", dialog).hidden = amount <= 0 || inst;
+    $("[data-tax-estimate]", dialog).innerHTML = tab === "monthly"
+      ? `After tax credits, it could cost you about <b>${money(afterTaxMonthly(amount))} a month</b>.`
+      : `This could reduce your tax by about <b>${money(taxCredit(amount))}</b>.`;
+  }
   // Sponsor a part: donate once, or in installments of the total amount.
   function updateInstallments() {
     const onPartTab = $('#give-dialog .tab[aria-selected="true"]')?.dataset.tab === "part";
@@ -514,6 +573,7 @@
     const total = parseFloat($("#g-amount").value) || 0, count = +$("#g-inst-count").value;
     $("[data-inst-each]", dialog).textContent = total > 0
       ? `${count} installments of about ${money(total / count)} each` : "";
+    updateTaxHint();
   }
   $$('input[name="schedule"]', dialog).forEach(r => r.addEventListener("change", updateInstallments));
   ["#g-inst-count", "#g-amount"].forEach(sel => $(sel).addEventListener("input", updateInstallments));
@@ -522,6 +582,7 @@
   function updateMonthlyTotal() {
     const v = parseFloat(monthlyInput.value);
     $("[data-monthly-total]").textContent = v > 0 ? `Total over 3 years: ${money(v * C.pad.termMonths)}` : "";
+    updateTaxHint();
   }
   monthlyInput.addEventListener("input", updateMonthlyTotal);
 
@@ -552,7 +613,6 @@
     $("[data-form-message]", campaign).hidden = true;
     campaign.showModal();
   }));
-  campaign.addEventListener("click", e => { if (e.target === campaign) campaign.close(); });
 
   /* ---------- Offer your help ---------- */
   // One form for grants and the other ways to help. data-offer="grants" ticks that choice.
@@ -568,7 +628,6 @@
     $("[data-form-message]", offer).hidden = true;
     offer.showModal();
   }));
-  offer.addEventListener("click", e => { if (e.target === offer) offer.close(); });
 
   /* ---------- Impact calculator ---------- */
   const impact = $("#impact-dialog");
@@ -676,10 +735,12 @@
     setTab(impactMode === "monthly" ? "monthly" : "one-time");
     if (impactMode === "monthly") { $("#g-monthly").value = amount; updateMonthlyTotal(); }
     else $("#g-amount").value = amount;
+    updatePartOther();
+    updateInstallments();
+    $("[data-tax-hint]", dialog).open = false;
     $("[data-form-message]", dialog).hidden = true;
     dialog.showModal();
   });
-  impact.addEventListener("click", e => { if (e.target === impact) impact.close(); });
 
   /* ---------- Lightbox ---------- */
   const lb = $("#lightbox");
@@ -689,7 +750,6 @@
     $(".lightbox__caption", lb).textContent = item.dataset.caption || "";
     lb.showModal();
   }));
-  [lb, dialog].forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
 
   /* ---------- Header, sub navigation, ribbon, sticky button ---------- */
   const toggle = $(".nav-toggle"), nav = $("#site-nav");

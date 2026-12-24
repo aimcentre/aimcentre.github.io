@@ -57,6 +57,17 @@ window.CAMPAIGN = {
     ]
   },
 
+  // Donation tax credits, federal + Alberta (treasurer to confirm, and review each January).
+  // The first $200 is per person per year, across all charities. Donors with income in the
+  // top federal bracket can get more; the page describes "most Alberta donors".
+  taxCredits: {
+    year: 2026,
+    threshold: 200,
+    lowRate:  0.14 + 0.60,   // up to the threshold: federal 14% + Alberta 60%
+    highRate: 0.29 + 0.21,   // above it: federal 29% + Alberta 21%
+    exampleYearly: 1200      // the example in the FAQ
+  },
+
   // Events to mark on the "Since launch" chart.
   milestones: {
     "2026-08": "Monthly Building-fund Donors program launched"

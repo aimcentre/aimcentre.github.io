@@ -299,6 +299,12 @@
             </div>
             <label class="pad-calc__custom">Other amount <span class="input-prefix"><span>$</span><input type="number" min="5" step="5" inputmode="numeric" data-pad-custom placeholder="e.g. 75"></span></label>
             <output class="pad-calc__result" data-pad-result aria-live="polite"></output>
+            <div class="help-pop" id="tax-help" hidden role="dialog" aria-labelledby="tax-help-title">
+              <button type="button" class="help-pop__close" data-tax-help-close aria-label="Close">&times;</button>
+              <h4 id="tax-help-title">How the tax credits work</h4>
+              <p>For most Alberta donors in <span data-bind="taxYear"></span>, combined federal and Alberta credits are about <span data-bind="taxLowRate"></span> of the first <span data-bind="taxThreshold"></span> you donate in a year, to all charities together, and <span data-bind="taxHighRate"></span> of anything above that. They reduce the tax you owe and are not paid out as cash. Unused amounts can be carried forward for up to 5 years.</p>
+              <p>This estimate assumes you make no other donations that year and owe enough tax to use the full credit.</p>
+            </div>
           </fieldset>
           <div class="give-card__buttons">
             <button type="button" class="btn btn--primary" data-give="monthly">Become a monthly donor</button>
@@ -318,6 +324,18 @@
         </article>
       </div>
       <p class="give-note"><i class="fas fa-circle-info" aria-hidden="true"></i> Special occasion and major gifts can be sent by e-transfer or cheque. Monthly gifts are by pre-authorized debit.</p>
+
+      <aside class="tax-panel" aria-labelledby="tax-title">
+        <div class="tax-panel__text">
+          <h3 id="tax-title"><i class="fas fa-receipt" aria-hidden="true"></i> Your donation can reduce your tax</h3>
+          <p>ABVA is a registered charity. For most Alberta donors, donating <span data-bind="taxExample"></span> in a year could reduce your tax by about <strong data-bind="taxExampleCredit"></strong>. <a href="#faq-tax" data-tax-link>How the tax credits work</a></p>
+        </div>
+        <dl class="tax-panel__rates">
+          <div><dt>First <span data-bind="taxThreshold"></span> you donate in a year</dt><dd data-bind="taxLowRate"></dd></div>
+          <div><dt>Anything above <span data-bind="taxThreshold"></span></dt><dd data-bind="taxHighRate"></dd></div>
+        </dl>
+        <p class="fine tax-panel__note">Combined federal and Alberta tax credits, <span data-bind="taxYear"></span>. They reduce the tax you owe and are not paid out as cash.</p>
+      </aside>
 
       <div class="other-ways">
         <h3 class="subhead">Other ways to help</h3>
@@ -379,6 +397,7 @@
             <i class="fas fa-circle-question" aria-hidden="true"></i><span class="visually-hidden">About the donor tiers</span>
           </button>
           <div class="level-help__panel" id="level-help-panel" role="dialog" aria-label="About the donor tiers" hidden data-level-help-panel>
+            <button type="button" class="help-pop__close" data-level-help-close aria-label="Close">&times;</button>
             <p class="level-help__title">Donor tiers</p>
             <p class="level-help__text">Tiers are based on each donor's total gifts and commitments to the building project over the 3-year campaign: one-time gifts, monthly donations and pledged amounts together.</p>
             <dl class="level-help__list" data-level-help-list></dl>
@@ -419,6 +438,11 @@
       <h2 id="faq-title" class="section__title">Frequently asked questions</h2>
       <div class="faq">
         <details><summary>Will I get a tax receipt?</summary><p>Yes. ABVA is a registered charity and issues official donation receipts for eligible gifts. Monthly donors receive one receipt each year.</p></details>
+        <details id="faq-tax"><summary>How do the tax credits work?</summary>
+          <p>For most Alberta donors in <span data-bind="taxYear"></span>, combined federal and Alberta credits are about <strong data-bind="taxLowRate"></strong> of the first <span data-bind="taxThreshold"></span> you donate in a year, to all charities together, and <strong data-bind="taxHighRate"></strong> of anything above that. For example, donating <span data-bind="taxExample"></span> in a year could reduce your tax by about <span data-bind="taxExampleCredit"></span>.</p>
+          <p>The credits reduce the tax you owe; they are not paid out as cash. You can generally claim donations of up to 75% of your net income, and carry unused amounts forward for up to 5 years.</p>
+          <p>These estimates assume you make no other donations that year and owe enough tax to use the full credit. This is general information, so please check with the Canada Revenue Agency or a tax advisor.</p>
+        </details>
         <details><summary>How does the 3-year monthly commitment work?</summary><p>You choose a monthly amount. Our treasurer sends you a pre-authorized debit (PAD) agreement through our bank or giving platform. The gift is taken once a month for 36 months. We never collect bank details on this website.</p></details>
         <details><summary>Can I change or stop my monthly gift?</summary><p>Yes. Contact the treasurer at <a href="mailto:treasurer@abva.org">treasurer@abva.org</a> at any time to change the amount or stop. Your PAD agreement explains your rights to cancel.</p></details>
         <details><summary>Can I give without my name being shown?</summary><p>Yes. Names are shown only if you say so. You can also be listed as "Anonymous", give in honour or in memory of someone, or ask for your name to be shown without linking it to a donor tier.</p></details>
@@ -501,6 +525,11 @@
       <span class="input-prefix"><span>$</span><input id="g-monthly" type="number" min="5" step="5" placeholder="e.g. 100"></span>
       <output class="fine" data-monthly-total></output>
     </div>
+    <details class="tax-hint" data-tax-hint hidden>
+      <summary><span data-tax-estimate></span> <span class="tax-hint__how">How?</span></summary>
+      <p>For most Alberta donors in <span data-bind="taxYear"></span>, combined federal and Alberta credits are about <span data-bind="taxLowRate"></span> of the first <span data-bind="taxThreshold"></span> you donate in a year, to all charities together, and <span data-bind="taxHighRate"></span> of anything above that. They reduce the tax you owe and are not paid out as cash. Unused amounts can be carried forward for up to 5 years.</p>
+      <p>This estimate assumes you make no other donations that year and owe enough tax to use the full credit.</p>
+    </details>
     <div class="give-form__row" data-show-for="part">
       <label for="g-part">Part of the building</label>
       <select id="g-part" data-part-select></select>

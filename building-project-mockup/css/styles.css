@@ -228,6 +228,33 @@ a:hover { color: var(--brown-dark); }
 .give-card__head h3 { margin: 0; font-size: 1.3rem; }
 .give-card .btn { align-self: flex-start; }
 .give-note { margin: 1rem 0 0; font-size: .95rem; color: var(--muted); }
+/* Tax credits: text on the left, the two rates on the right. */
+.tax-panel { margin-top: 1.4rem; background: var(--tint); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.6rem; display: grid; grid-template-columns: 1.3fr 1fr; gap: .6rem 2rem; align-items: center; }
+.tax-panel h3 { margin: 0 0 .4rem; font-size: 1.2rem; }
+.tax-panel p { margin: 0; }
+.tax-panel__rates { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: center; }
+.tax-panel__rates > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.tax-panel__rates dd { margin: 0; font-family: var(--font-head); font-size: 1.9rem; font-weight: 600; line-height: 1.2; color: var(--green); }
+.tax-panel__rates dt { font-size: .88rem; }
+.tax-panel__note { grid-column: 1 / -1; }
+/* Small help popup, opened by "How?" in the monthly calculator. Placed by mockup.js. */
+.help-link { border: 0; background: none; padding: 0; font: inherit; color: var(--brown); text-decoration: underline; cursor: pointer; }
+.help-pop { position: absolute; z-index: 20; box-sizing: border-box; padding: 1rem 1.1rem; background: #fff; color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 30px rgba(0,0,0,.22); font-size: .9rem; line-height: 1.5; scroll-margin: 6rem 0; }
+.help-pop h4 { margin: 0 2rem .4rem 0; font-size: 1.05rem; }
+.help-pop p { margin: 0; }
+.help-pop p + p { margin-top: .5rem; }
+.help-pop__close { position: absolute; top: .5rem; right: .5rem; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: #f1ebe3; color: var(--text); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+/* Tax estimate in the give popup: "How?" expands the explanation in place. */
+.tax-hint { font-size: .92rem; }
+.tax-hint summary { cursor: pointer; list-style: none; padding: .3rem 0; }
+.tax-hint summary::-webkit-details-marker { display: none; }
+.tax-hint__how { color: var(--brown); text-decoration: underline; white-space: nowrap; }
+.tax-hint__how::after { content: " \25BE"; display: inline-block; }
+.tax-hint[open] .tax-hint__how::after { content: " \25B4"; }
+.tax-hint p { margin: .3rem 0 0; background: var(--tint); padding: .6rem .9rem; font-size: .88rem; }
+.tax-hint p:first-of-type { border-radius: 8px 8px 0 0; }
+.tax-hint p + p { margin: 0; padding-top: 0; border-radius: 0 0 8px 8px; }
+@media (max-width: 680px) { .tax-panel { grid-template-columns: 1fr; gap: 1rem; padding: 1.2rem; } }
 .ticks { list-style: none; padding: 0; margin: 0; }
 .ticks li { padding-left: 1.6rem; position: relative; margin: .3rem 0; font-size: .97rem; }
 .ticks li::before { content: "\f00c"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: 0; color: var(--green); }
@@ -242,6 +269,7 @@ a:hover { color: var(--brown-dark); }
 .pad-calc__custom { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .7rem; font-size: .92rem; }
 .pad-calc__result { display: block; margin-top: .9rem; background: var(--tint); border-radius: 8px; padding: .8rem; font-size: .97rem; }
 .pad-calc__result strong { color: var(--brown); font-size: 1.15rem; }
+.pad-calc__tax { display: block; margin: .15rem 0 .25rem; }
 .input-prefix { display: inline-flex; align-items: center; border: 1px solid #cfc6ba; border-radius: 8px; overflow: hidden; background: #fff; }
 .input-prefix > span { padding: 0 .6rem; color: var(--muted); background: #f4efe8; align-self: stretch; display: grid; place-items: center; }
 .input-prefix input { border: 0; padding: .5rem; width: 7rem; font: inherit; }
