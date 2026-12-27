@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alberta Insight Meditation Centre | Learn to meditate near Edmonton (mockup)</title>
+  <meta name="description" content="Beginner meditation classes, retreats and study of the Buddha's teachings near Spruce Grove, just west of Edmonton. Everyone is welcome.">
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Mockup control: not part of the real site -->
+<div class="ribbon" role="note">
+  <span><strong>Draft mockup.</strong> See the homepage as it would look on</span>
+  <label class="sr" for="preview-date">Preview date</label>
+  <input type="date" id="preview-date" min="2027-01-01" max="2027-12-31">
+</div>
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="#main">
+      <img src="images/logo.png" alt="" width="52" height="52">
+      <span>Alberta Insight <br>Meditation Centre</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="#start">New here?</a>
+      <a href="#week">Programs</a>
+      <a href="#month">Calendar</a>
+      <a href="https://aimcentre.abva.org/teachings">Teachings</a>
+      <a href="#hall">Community Hall</a>
+      <a href="#services">Services</a>
+      <a href="#visit">Visit</a>
+      <a class="btn btn--small" href="#give">Donate</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="hero__text">
+      <h1>A quiet place to learn meditation, just west of Edmonton</h1>
+      <p>Beginner classes, retreats and study of the Buddha's teachings, on 72 acres near Spruce Grove. Come as you are. You don't need experience, and you don't have to be Buddhist.</p>
+      <div class="actions">
+        <a class="btn" href="#start">Start as a beginner</a>
+        <a class="btn btn--line" href="#week">See this week</a>
+      </div>
+    </div>
+    <img class="hero__img" src="images/centre.jpg" width="1024" height="575" alt="The centre: a two-storey log building with tall windows, set among spruce trees">
+  </section>
+
+  <div class="wrap strip">
+    <button class="strip__next" id="next-up" type="button"></button>
+    <a class="strip__hall" href="#hall">
+      <span class="strip__label">We are building a Community Hall</span>
+      <strong>A home for practice, learning and gathering, open to the wider community</strong>
+      <span class="strip__more">See the project</span>
+    </a>
+  </div>
+
+  <!-- ===== New here ===== -->
+  <section class="section" id="start">
+    <div class="wrap start">
+      <figure class="start__fig">
+        <img src="images/library-mindfulness.jpg" width="640" height="394" loading="lazy" alt="Eight people seated in a row, listening to a monk in a room hung with framed drawings">
+        <figcaption>A mindfulness session we led at the Devon library in 2019</figcaption>
+      </figure>
+      <div>
+        <h2>New to meditation? Three easy ways to begin</h2>
+        <ul class="ways">
+          <li>
+            <h3>Come to a Monday class</h3>
+            <p>An hour of guided practice and discussion in English, every Monday at 7 pm.</p>
+            <button class="link" type="button" data-open="beginners">About the beginner class</button>
+          </li>
+          <li>
+            <h3>Meet a teacher one-on-one</h3>
+            <p>A personal introduction at your own pace, in English or Sinhala, at a time that suits you.</p>
+            <a class="link" href="mailto:spiritualdirector@abva.org?subject=Personal%20introduction%20to%20meditation">Email to arrange a time</a>
+          </li>
+          <li>
+            <h3>Ask a question from home</h3>
+            <p>Join an open conversation with a Buddhist monk on Zoom, two Saturday mornings a month.</p>
+            <button class="link" type="button" data-open="ask-a-monk">About Ask a Buddhist Monk</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== This week ===== -->
+  <section class="section section--tint" id="week">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2 id="week-title">This week</h2>
+          <p class="head__sub" id="week-range"></p>
+        </div>
+        <div class="pager">
+          <button type="button" id="week-prev" aria-label="Previous week">←</button>
+          <button type="button" id="week-now">This week</button>
+          <button type="button" id="week-next" aria-label="Next week">→</button>
+        </div>
+      </div>
+      <div class="filters" data-filters></div>
+      <ol class="week" id="week-grid" aria-live="polite"></ol>
+    </div>
+  </section>
+
+  <!-- ===== This month: registration ===== -->
+  <section class="section" id="month">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2 id="month-title"></h2>
+          <p class="head__sub">Please register ahead for these programs, so we can prepare for you.</p>
+        </div>
+        <div class="pager">
+          <button type="button" id="month-prev" aria-label="Previous month">←</button>
+          <button type="button" id="month-now">This month</button>
+          <button type="button" id="month-next" aria-label="Next month">→</button>
+        </div>
+      </div>
+      <div class="regs" id="regs"></div>
+      <p class="once">Ongoing programs that need a one-time registration: <span id="once"></span></p>
+      <div class="also" id="also"></div>
+    </div>
+  </section>
+
+  <!-- ===== Regular programs ===== -->
+  <section class="section section--tint" id="regular">
+    <div class="wrap">
+      <h2>Weekly and biweekly programs</h2>
+      <p class="head__sub">Drop into a rhythm of practice and study. Most programs meet on Zoom, so you can join from anywhere.</p>
+      <div class="filters" data-filters></div>
+      <div id="regular-list"></div>
+    </div>
+  </section>
+
+  <section class="section" id="monthly">
+    <div class="wrap">
+      <h2>Monthly programs</h2>
+      <p class="head__sub">Longer sessions at the centre, for beginners and experienced meditators alike.</p>
+      <div class="monthly" id="monthly-list"></div>
+    </div>
+  </section>
+
+  <!-- ===== One-minute pause ===== -->
+  <section class="pause" id="pause">
+    <div class="wrap pause__in">
+      <div>
+        <h2>Take one minute, right now</h2>
+        <p>Sit comfortably and follow the circle with your breath. When your mind wanders, gently come back. That is the beginning of meditation.</p>
+        <button class="btn btn--light" type="button" id="breath-btn">Start one minute</button>
+      </div>
+      <div class="breath" id="breath">
+        <span class="breath__ring"></span><span class="breath__disc"></span>
+        <span class="breath__text" id="breath-text" aria-live="polite">Ready when you are</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Community Hall ===== -->
+  <section class="hall" id="hall">
+    <img src="images/hall-rendering.svg" alt="Concept illustration of the community hall: a low, wide building with tall glowing windows" loading="lazy">
+    <div class="wrap">
+      <div class="hall__card">
+        <h2>Help us build a Community Hall</h2>
+        <p>Our programs have outgrown our space, and we rent halls for our largest events. A purpose-built hall will give meditation, learning and community groups a lasting home.</p>
+        <dl class="facts">
+          <div><dt>seats</dt><dd>500</dd></div>
+          <div><dt>classrooms</dt><dd>4</dd></div>
+          <div><dt>square feet</dt><dd>10,000</dd></div>
+          <div><dt>barrier-free</dt><dd>100%</dd></div>
+        </dl>
+        <p class="hall__goal">Our initial fundraising goal is <strong>$1.2 million</strong>.</p>
+        <div class="actions">
+          <a class="btn" href="../../building-project-mockup/index.html">See plans and progress</a>
+          <a class="btn btn--line" href="../../building-project-mockup/index.html#support">Ways to support the hall</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Community / funders ===== -->
+  <section class="section" id="community">
+    <div class="wrap">
+      <div class="comm__intro">
+        <h2>Serving Albertans since 1983</h2>
+        <p>The centre is run by volunteers of the Alberta Buddhist Vihara Association, a registered charity. We serve more than 1,000 families, and our door is open to people of every background.</p>
+      </div>
+      <div class="comm">
+        <figure class="comm__big">
+          <img src="images/blood-donation.webp" width="1600" height="1200" loading="lazy" alt="A large group of volunteers and monks at a Canadian Blood Services clinic">
+          <figcaption><strong>Giving blood together.</strong> Each year our members donate as a group with Canadian Blood Services.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/gardening-day.jpg" width="640" height="394" loading="lazy" alt="Young volunteers planting shrubs in the centre's garden">
+          <figcaption><strong>Caring for the land.</strong> Volunteers of all ages look after the grounds.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/outdoor-circle.jpg" width="640" height="354" loading="lazy" alt="Young people meditating in a circle on the grass">
+          <figcaption><strong>Growing up with kindness.</strong> Our <a href="https://dhammaschool.abva.org">Sunday school</a> helps children build confidence, compassion and good judgment.</figcaption>
+        </figure>
+      </div>
+      <div class="give" id="give">
+        <div>
+          <h3>Support our work</h3>
+          <p>Donations pay for everything we do. Every gift is tax-deductible, and we send an official receipt.</p>
+          <ul class="give__links">
+            <li><a href="https://aimcentre.abva.org/donate">Give monthly</a></li>
+            <li><a href="https://aimcentre.abva.org/donate">Give once</a></li>
+            <li><a href="https://aimcentre.abva.org/donate">Sponsor a program or expense</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>For funders and partners</h3>
+          <p>We welcome conversations with foundations, public funders, businesses and community groups about programs, the hall, or using our space.</p>
+          <ul class="give__links">
+            <li><a href="mailto:president@abva.org?subject=Partnership%20with%20the%20AIM%20Centre">Email our president</a></li>
+            <li><a href="https://aimcentre.abva.org/about">How we are governed</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Teachers ===== -->
+  <section class="section section--tint" id="teachers">
+    <div class="wrap">
+      <h2>Who you will learn from</h2>
+      <p class="head__sub">Our resident teachers are Buddhist monks trained in the insight meditation tradition of Sri Lanka. You can call them Bhante (“BUN-tay”), a respectful word for a monk.</p>
+      <ul class="teachers">
+        <li><img src="images/bhante-nanda.jpg" width="500" height="513" loading="lazy" alt="Bhante Nanda speaking at a lectern">
+          <div><h3>Bhante Nanda</h3><p>Spiritual director. A monk since 2004, with a degree in Buddhist philosophy.</p></div></li>
+        <li><span class="teachers__blank" aria-hidden="true">Photo to come</span>
+          <div><h3>Bhante Somissara</h3><p>Began monastic life in 1992. Has led retreats in Sri Lanka and Australia.</p></div></li>
+        <li><img src="images/bhante-damitha.jpg" width="500" height="581" loading="lazy" alt="Portrait of Bhante Damitha">
+          <div><h3>Bhante Damitha</h3><p>A monk since 2010. Has taught and supported people at the centre since 2018.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Traditional services ===== -->
+  <section class="section" id="services">
+    <div class="wrap services">
+      <div>
+        <h2>Ceremonies and family services</h2>
+        <p>We are also a spiritual home for Alberta's Buddhist families. The monks are here for life's important moments, at the centre or in your home.</p>
+        <p><a class="link" href="tel:+17806419795">Call 780-641-9795</a> or <a class="link" href="mailto:spiritualdirector@abva.org">email the monks</a> to arrange a service.</p>
+      </div>
+      <div class="acc">
+        <details><summary>Funerals and memorials</summary><p>Support for grieving families, with remembrance services and the traditional sharing of merit with those who have died.</p></details>
+        <details><summary>Home blessings and talks</summary><p>Protective chanting (<i>pirit</i>) for a new home, an illness or a difficult time, or a talk and meditation for your family and friends.</p></details>
+        <details><summary>Offering a meal to the monks</summary><p>Monks rely on the generosity of others for their food. Offering a meal (<i>dāna</i>) is a long-standing way to practise giving. Please sign up for a date.</p></details>
+        <details><summary>Daily chanting</summary><p>Join the monks for chanting and quiet reflection (<i>vandanā</i>). Please call ahead, as they may be out visiting families.</p></details>
+        <details><summary>Personal guidance</summary><p>Talk privately with a monk about a challenge in your life, drawing on Buddhist teachings.</p></details>
+        <details><summary>Festivals and observances in 2027</summary><ul id="festivals"></ul></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Visit + FAQ ===== -->
+  <section class="section section--tint" id="visit">
+    <div class="wrap visit">
+      <div>
+        <h2>Plan your first visit</h2>
+        <address>
+          26302 Township Road 514<br>Spruce Grove, AB T7Y 1C8<br>
+          <a href="tel:+17806419795">780-641-9795</a><br>
+          <a href="mailto:info@abva.org">info@abva.org</a>
+        </address>
+        <a class="btn" href="https://goo.gl/maps/zHMsTwxu8jTVsSQHA">Get directions</a>
+      </div>
+      <div class="acc">
+        <details open><summary>Do I have to be Buddhist?</summary><p>No. People of all backgrounds and beliefs are welcome. We teach meditation as the Buddha taught it, and you can take from it what is useful to you.</p></details>
+        <details><summary>I have never meditated. Is that a problem?</summary><p>Not at all. Our Monday class is made for beginners, and the teacher guides you through each step.</p></details>
+        <details><summary>Do I have to sit on the floor?</summary><p>No. Use a cushion or a chair, whichever is more comfortable.</p></details>
+        <details><summary>What should I wear?</summary><p>Loose, modest, comfortable clothes. We take our shoes off indoors, so you may want warm socks.</p></details>
+        <details><summary>What does it cost?</summary><p>The centre runs on donations. If you find a program helpful, you are welcome to give what you can.</p></details>
+        <details><summary>Which languages do you use?</summary><p>English and Sinhala, the main language of Sri Lanka. Each program shows its language, and you can filter by it.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <strong>Alberta Insight Meditation Centre</strong>
+      <p>Run by the Alberta Buddhist Vihara Association, a registered charity.</p>
+      <p>© 2027 Alberta Buddhist Vihara Association</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#week">This week</a><a href="#month">Register</a><a href="#regular">Weekly programs</a><a href="#monthly">Monthly programs</a>
+      <a href="#hall">Community Hall</a><a href="#services">Ceremonies and services</a><a href="https://aimcentre.abva.org/gallery">Gallery</a><a href="https://aimcentre.abva.org/about">About us</a>
+    </nav>
+    <nav aria-label="Social">
+      <a href="https://www.facebook.com/alberta.insight.meditation.centre.2025/">Facebook</a>
+      <a href="https://www.youtube.com/@Media-ABVA">YouTube</a>
+      <a href="mailto:info@abva.org">Email</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="dialog" aria-labelledby="dlg-title"><div id="dlg-body"></div></dialog>
+
+<script src="js/data.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
