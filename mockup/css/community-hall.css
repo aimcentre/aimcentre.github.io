@@ -1,0 +1,105 @@
+/* The new look for the Community Hall page. The markup and css/building-project.css are the live page's own;
+   this file only changes colours, type and shapes, so it could be used on the real site too. */
+
+.bp {
+  --bp-brown: var(--main);
+  --bp-brown-dark: var(--main-deep);
+  --bp-gold: var(--gold);
+  --bp-gold-soft: var(--tag);
+  --bp-green: var(--main);
+  --bp-text: var(--ink);
+  --bp-muted: var(--muted);
+  --bp-line: var(--line);
+  --bp-tint: var(--tint);
+  --bp-radius: var(--r);
+  --bp-shadow: none;
+  --bp-head: inherit;
+  --bp-accent: inherit;
+  --bp-savings: var(--main);
+  --bp-received: var(--main);
+  --bp-promised: var(--gold-light);
+  --bp-needed: var(--blank);
+  --bp-target-line: var(--title);   /* the needed line stays blue, as the text under the chart says */
+  font-family: inherit;
+  font-size: 1em;
+}
+[data-theme="cedar"] .bp { --bp-target-line: var(--band); }   /* brown is already the received line */
+
+/* What the live site gets from Bootstrap */
+:where(.bp) :is(p, address) { margin: 0 0 1rem; font-size: inherit; }
+:where(.bp) label { display: inline-block; }
+:where(.bp) :is(select, textarea) { font: inherit; color: inherit; }
+.bp .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The page's own script allows for the header, so the site's general offset isn't needed. */
+html:has(.bp) { scroll-padding-top: 0; }
+.bp-container { width: min(1180px, 100% - 2.5rem); }
+.bp-container--narrow { width: min(820px, 100% - 2.5rem); }
+
+/* Type */
+.bp :is(h2, h3, h4) { color: var(--head); }
+.bp a:not(.bp-button) { color: var(--title); }
+.bp .bp-hero__links :is(a, button) { color: var(--gold-light); }
+.bp .bp-title { letter-spacing: -.018em; line-height: 1.15; }
+.bp-eyebrow, .bp-hero__eyebrow, .bp .bp-hero__panel-title, .bp-stat__label, .bp-impact__label, .bp-table th, .bp-give__flag { letter-spacing: 0; text-transform: none; }
+.bp-eyebrow, .bp-hero__eyebrow { font-size: 1em; font-weight: 600; }
+.bp .bp-hero__panel-title { font-size: 1em; }
+.bp-stat__label, .bp-impact__label, .bp-table th { font-size: .95em; }
+.bp-intro, .bp-use p, .bp-update__text, .bp-timeline__title, .bp-faq__answer, .bp-mark-key { color: var(--muted); }
+.bp-forecast__value, .bp-stat__value, .bp-stream__value, .bp-facts__number, .bp-part__cost, .bp-tax__rates dd, .bp-impact__box strong { font-family: inherit; font-weight: 600; }
+
+/* Shapes */
+.bp-button, .bp-tabs, .bp-tabs button, .bp-segmented, .bp-segmented button, .bp-impact__quick button, .bp-note, .bp-give__flag, .bp-close { border-radius: var(--r); }
+.bp-button { font-weight: 600; border-width: 1.5px; padding: .7rem 1.25rem; }
+.bp-bar, .bp-part__bar, .bp-part__bar span { border-radius: 4px; }
+.bp-bar { background: var(--blank); }
+.bp-dialog { border-radius: 8px; }
+.bp .bp-dialog > h2 { padding-right: 2.75rem; }
+
+/* Colours written straight into the live styles */
+.bp-button--gold, .bp-button--gold:hover, .bp-give__flag, .bp-bottom__button--main { color: var(--ink) !important; }
+.bp-button--gold:hover { background: var(--gold-hover); border-color: var(--gold-hover); }
+.bp-button--light { background: #fff; color: var(--main); }
+.bp-hero { background: var(--band); --shade-on: color-mix(in srgb, var(--foot) 88%, transparent); --shade-off: color-mix(in srgb, var(--foot) 8%, transparent); }
+.bp-hero__shade { background: linear-gradient(90deg, var(--shade-on) 0, var(--shade-on) var(--text-end), var(--shade-off) calc(var(--text-end) + 340px)); }
+.bp-hero__title { font-size: clamp(2.2rem, 3.9vw, 3.2rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.06; text-shadow: none; }
+.bp-hero__lead { text-shadow: none; }
+.bp-hero__panel { background: var(--foot); }
+.bp-forecast__item { border-left-color: var(--ring); }
+.bp-forecast__item--expected { border-left-color: var(--gold); }
+.bp-forecast__item--needed { border-left-color: var(--blank); }
+.bp-forecast__item--expected .bp-forecast__value { color: var(--gold-light); }
+.bp-bar .bp-bar__part--received, .bp-swatch--received { background: var(--ring); color: var(--ink); }
+.bp-bar__part--promised { background: repeating-linear-gradient(135deg, var(--gold) 0 6px, var(--gold-light) 6px 12px); color: var(--ink); }
+.bp-swatch--promised { background: var(--gold); }
+.bp-bar__part--yours, .bp-swatch--yours { background: var(--title); box-shadow: none; }
+.bp-impact__intro { margin-bottom: .8rem; }
+.bp-swatch--needed { border-color: var(--edge); }
+.bp-stat--promised { border-top-color: var(--gold); }
+.bp-stat--needed { border-top-color: var(--edge); }
+.bp-inspire { background: var(--band); }
+.bp-subnav { z-index: 10; background: var(--paper); }   /* under the header, so the phone menu covers it */
+.bp .bp-subnav a { color: var(--muted); }
+.bp .bp-subnav a:is(:hover, [aria-current]) { color: var(--title); }
+.bp-tabs, .bp-segmented, .bp-table th, .bp-close:not(.bp-lightbox__close), .bp-money > span { background: var(--tint); }
+.bp-table__ahead td { background: none; color: var(--muted); }
+.bp-note { color: var(--tag-ink); background: var(--tag); border-color: var(--tag); }
+.bp-instruction { color: var(--tag-ink); }
+.bp-gallery__item--empty { background: var(--blank); border-color: var(--edge); }
+.bp-timeline__dot { border-color: var(--edge); }
+.bp-timeline .is-current .bp-timeline__dot { box-shadow: 0 0 0 6px var(--tag); }
+.bp-money, .bp-form :is(input:not([type=radio], [type=checkbox]), select, textarea, .bp-money) { border-color: var(--field); border-radius: var(--r); }
+.bp-impact__box.is-changed { background: var(--today); }
+.bp-dialog::backdrop { background: var(--shade); }
+.bp-chart__tip { background: var(--ink); }
+
+@media (max-width: 992px) {
+  .bp-hero__shade { background: none; }
+  .bp-hero__content::before { background: linear-gradient(180deg, transparent 0, var(--shade-on) 4.5em); }
+}
+/* The colour switcher moves up when the page's own buttons show. Mockup only. */
+@media (max-width: 760px) { body:has(.bp-bottom.is-shown) .themes { bottom: calc(68px + env(safe-area-inset-bottom)); } }
+
+@media print {
+  .bp-hero, .bp-hero__shade, .bp-hero__panel, .bp-inspire { background: none; }
+}

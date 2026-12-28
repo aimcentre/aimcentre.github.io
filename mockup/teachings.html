@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teachings | Alberta Insight Meditation Centre (mockup)</title>
+  <meta name="description" content="Read the Buddha's teachings in English, Sinhala or Pali, and watch recordings of talks, study sessions and guided meditation from the centre.">
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Colour comparison: mockup only. Delete these two lines once a colour set is chosen. -->
+  <link rel="stylesheet" href="css/themes.css">
+  <script src="js/themes.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Mockup control: not part of the real site -->
+<div class="ribbon" role="note">
+  <span><strong>Draft mockup.</strong> Recordings and links are real.</span>
+  <input type="hidden" id="preview-date">
+</div>
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" alt="" width="52" height="52">
+      <span>Alberta Insight <br>Meditation Centre</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="programs.html">Programs</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="teachings.html" aria-current="page">Teachings</a>
+      <a href="community-hall.html">Community Hall</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn btn--small" href="donate.html">Donate</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="phead">
+    <div class="wrap phead__in">
+      <div>
+        <h1>Teachings to read, watch and return to</h1>
+        <p>Read the Buddha's words in translation, or catch up on talks and study sessions from our own programs.</p>
+        <nav class="jump" aria-label="On this page"><a href="#library">Read the teachings</a><a href="#recordings">Watch our recordings</a><a href="#live">Learn with us live</a></nav>
+      </div>
+      <img class="phead__speaker" src="images/bhante-nanda.jpg" alt="Bhante Nanda speaking into a microphone at a lectern, with white flowers in front">
+    </div>
+  </section>
+  <div class="first"><div class="wrap first__in" id="latest"></div></div>
+
+  <!-- ===== External resources (from recordings.js) ===== -->
+  <section class="section" id="library">
+    <div class="wrap">
+      <h2>Read the teachings</h2>
+      <p class="head__sub">The Buddha's teachings were preserved in Pali, in a collection called the Tipitaka. Here is a small, chosen set of places to read it. We are grateful to everyone who made them and shares them with the public.</p>
+      <div class="lib" id="lib"></div>
+      <div class="lib lib--more" id="lib-more"></div>
+    </div>
+  </section>
+
+  <!-- ===== Recordings (from recordings.js) ===== -->
+  <section class="section section--tint" id="recordings">
+    <div class="wrap">
+      <h2>Watch our recordings</h2>
+      <p class="head__sub"><span id="total"></span> The recordings are in Sinhala, with chanting in Pali. Prefer English? <a href="#english">Start with the English texts</a>, or <a href="programs.html#study">join a live English session</a>.</p>
+      <form class="find" id="find" role="search">
+        <label class="find__q">Search<input type="search" id="q" placeholder="A topic, discourse or year" autocomplete="off"></label>
+        <label>Kind<select id="kind"></select></label>
+        <label>Teacher<select id="by"></select></label>
+      </form>
+      <p class="find__count"><span id="count" role="status"></span> <button type="button" class="link" id="clear" hidden>Clear search</button></p>
+      <div id="series"></div>
+      <p class="empty" id="none" hidden>No recordings match. Try another word, or clear the search.</p>
+    </div>
+  </section>
+
+  <section class="section" id="live">
+    <div class="wrap">
+      <h2>Learn with us live</h2>
+      <div class="join">
+        <div><h3>Join a study group</h3><p>Go through the teachings with others, online, in English or Sinhala. You can start at any time.</p><a class="link" href="programs.html#study">See study programs</a></div>
+        <div><h3>Bring a question</h3><p>Something you read or heard didn't make sense? Ask a Buddhist Monk is an open conversation in English.</p><a class="link" href="programs.html#ask-a-monk">About Ask a Buddhist Monk</a></div>
+        <div><h3>Suggest a resource</h3><p>Tell us about a book, site or talk that helped you, or a link here that no longer works.</p><a class="link" href="mailto:info@abva.org?subject=Teachings%20page">Email us</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <strong>Alberta Insight Meditation Centre</strong>
+      <p>Run by the Alberta Buddhist Vihara Association, a registered charity.</p>
+      <p>© 2027 Alberta Buddhist Vihara Association</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="index.html#week">This week</a><a href="calendar.html">Calendar</a><a href="index.html#month">Register</a><a href="programs.html">All programs</a><a href="programs.html#retreats">Days and retreats</a><a href="teachings.html">Teachings</a>
+      <a href="community-hall.html">Community Hall</a><a href="index.html#services">Ceremonies and services</a><a href="https://aimcentre.abva.org/gallery">Gallery</a><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="donate.html">Donate</a>
+    </nav>
+    <nav aria-label="Social">
+      <a href="https://www.facebook.com/alberta.insight.meditation.centre.2025/">Facebook</a>
+      <a href="https://www.youtube.com/@Media-ABVA">YouTube</a>
+      <a href="mailto:info@abva.org">Email</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="dialog" aria-labelledby="dlg-title"><div id="dlg-body"></div></dialog>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/recordings.js"></script>
+<script src="js/teachings.js"></script>
+</body>
+</html>

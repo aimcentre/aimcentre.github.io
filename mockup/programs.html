@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programs | Alberta Insight Meditation Centre (mockup)</title>
+  <meta name="description" content="Weekly meditation classes, day retreats, study groups and children\'s programs near Edmonton and online, in English and Sinhala.">
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Colour comparison: mockup only. Delete these two lines once a colour set is chosen. -->
+  <link rel="stylesheet" href="css/themes.css">
+  <script src="js/themes.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Mockup control: not part of the real site -->
+<div class="ribbon" role="note">
+  <span><strong>Draft mockup.</strong> See this page as it would look on</span>
+  <label class="sr" for="preview-date">Preview date</label>
+  <input type="date" id="preview-date" min="2027-01-01" max="2027-12-31">
+</div>
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" alt="" width="52" height="52">
+      <span>Alberta Insight <br>Meditation Centre</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="programs.html" aria-current="page">Programs</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="teachings.html">Teachings</a>
+      <a href="community-hall.html">Community Hall</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn btn--small" href="donate.html">Donate</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="phead">
+    <div class="wrap phead__in">
+      <div>
+        <h1>Find a program that fits your week</h1>
+        <p>Learn to meditate, spend a day in quiet, or study the Buddha's teachings. Join us at the centre or from home, in English or Sinhala.</p>
+        <nav class="jump" id="jump" aria-label="Kinds of programs"></nav>
+      </div>
+      <img src="images/outdoor-circle.jpg" alt="A large circle of people sitting on the grass in meditation, with autumn trees behind them">
+    </div>
+  </section>
+  <div class="first"><div class="wrap first__in" id="first"></div></div>
+
+  <!-- ===== The month at a glance ===== -->
+  <section class="section" id="glance">
+    <div class="wrap">
+      <h2>A typical month</h2>
+      <p class="head__sub">Our regular programs follow the same pattern each month. Choose one to read about it. Some dates move, so check the next dates before you come.</p>
+      <div class="filters" data-filters></div>
+      <div class="rhythm" id="rhythm"></div>
+      <p class="key"><span class="key__in">At the centre</span><span class="key__on">Online, on Zoom</span></p>
+    </div>
+  </section>
+
+  <!-- ===== All programs, by kind (from data.js) ===== -->
+  <div id="groups"></div>
+
+  <!-- ===== Joining ===== -->
+  <section class="section" id="join">
+    <div class="wrap">
+      <h2>How to join</h2>
+      <div class="join">
+        <div><h3>At the centre</h3><p>Register, then come a few minutes early. We are at 26302 Township Road 514, Spruce Grove, just west of Edmonton.</p><a class="link" href="index.html#visit">Plan your first visit</a></div>
+        <div><h3>On Zoom</h3><p>Give us your name and email, and we will send you the link. You only need to do this once for each program.</p></div>
+        <div><h3>Not sure what suits you?</h3><p>Tell us a little about yourself, and we will suggest a place to begin.</p><a class="link" href="tel:+17806419795">Call 780-641-9795</a> <a class="link" href="mailto:programs@abva.org">Email us</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <strong>Alberta Insight Meditation Centre</strong>
+      <p>Run by the Alberta Buddhist Vihara Association, a registered charity.</p>
+      <p>© 2027 Alberta Buddhist Vihara Association</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="index.html#week">This week</a><a href="calendar.html">Calendar</a><a href="index.html#month">Register</a><a href="programs.html">All programs</a><a href="programs.html#retreats">Days and retreats</a><a href="teachings.html">Teachings</a>
+      <a href="community-hall.html">Community Hall</a><a href="index.html#services">Ceremonies and services</a><a href="https://aimcentre.abva.org/gallery">Gallery</a><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="donate.html">Donate</a>
+    </nav>
+    <nav aria-label="Social">
+      <a href="https://www.facebook.com/alberta.insight.meditation.centre.2025/">Facebook</a>
+      <a href="https://www.youtube.com/@Media-ABVA">YouTube</a>
+      <a href="mailto:info@abva.org">Email</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="dialog" aria-labelledby="dlg-title"><div id="dlg-body"></div></dialog>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/programs.js"></script>
+</body>
+</html>

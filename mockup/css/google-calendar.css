@@ -1,0 +1,130 @@
+/*
+ * New look for the Google Calendar block.
+ * It styles the markup the live block already produces (Features/GoogleCalendar/Views/_GoogleCalendarBlock.cshtml),
+ * so it can take the place of Assets/_google-calendar.scss without touching the view, the script or the data.
+ * An event's Google colour arrives as an inline background. It is kept as the bar on the left.
+ */
+.google-calendar {
+  --gc-ink: var(--ink, #2a2c27); --gc-muted: var(--muted, #5d5f56); --gc-main: var(--main, #1f4538); --gc-link: var(--title, #8b4513); --gc-today: var(--gold, #e6b04e);
+  --gc-paper: var(--paper, #fefcf8); --gc-tint: var(--tint, #f7f0e3); --gc-line: var(--line, #e4dbca); --gc-edge: var(--edge, #b8ad99); --gc-r: 6px;
+  position: relative; color: var(--gc-ink);
+}
+.google-calendar [hidden] { display: none !important; }
+.google-calendar[aria-busy=true] .google-calendar__panel { opacity: .5; }
+.google-calendar p, .google-calendar ul { margin: 0; }
+.google-calendar button { font: inherit; cursor: pointer; }
+.google-calendar__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Toolbar: dates, then Previous/Today/Next, then the view ---------- */
+.google-calendar__toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.5rem; margin-bottom: 1.3rem; }
+.google-calendar__range { order: -1; margin-right: auto !important; font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
+.google-calendar__nav { display: flex; gap: .4rem; }
+.google-calendar__nav a { display: grid; place-items: center; min-height: 44px; padding: 0 .95rem; border: 1px solid var(--gc-edge); border-radius: var(--gc-r); background: var(--gc-paper); color: var(--gc-ink); font-weight: 600; text-decoration: none; }
+.google-calendar__nav a:hover { border-color: var(--gc-main); background: var(--gc-tint); }
+.google-calendar__modes { display: inline-flex; border: 1px solid var(--gc-edge); border-radius: var(--gc-r); overflow: hidden; }
+.google-calendar__modes button { min-height: 42px; padding: 0 1.1rem; border: 0; background: var(--gc-paper); color: var(--gc-ink); font-weight: 500; }
+.google-calendar__modes button + button { border-left: 1px solid var(--gc-edge); }
+.google-calendar__modes button:hover { background: var(--gc-tint); }
+.google-calendar__modes button[aria-pressed=true] { background: var(--gc-main); color: #fff; }
+.google-calendar__modes button:focus-visible { outline-offset: -4px; box-shadow: none; }
+.google-calendar__message, .google-calendar__empty { padding: 1.2rem 1.4rem; background: var(--gc-tint); border-radius: var(--gc-r); }
+.google-calendar[data-display=Agenda] .google-calendar__panel--calendar, .google-calendar[data-display=Calendar] .google-calendar__panel--agenda { display: none; }
+
+/* ---------- Month and week grid ---------- */
+.google-calendar__table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; border: 1px solid var(--gc-line); border-radius: var(--gc-r); overflow: hidden; background: var(--gc-paper); }
+.google-calendar__table th { padding: .6rem .7rem; text-align: left; font-weight: 600; font-size: .95rem; color: var(--gc-muted); background: var(--gc-tint); }
+.google-calendar__day { height: 7.5rem; padding: .5rem; vertical-align: top; border-top: 1px solid var(--gc-line); }
+.google-calendar__day + .google-calendar__day { border-left: 1px solid var(--gc-line); }
+.google-calendar__day--outside { background: var(--gc-tint); color: var(--gc-muted); }
+.google-calendar__day[aria-current] { background: var(--today, #fff6e0); box-shadow: inset 0 4px 0 var(--gc-today); }
+.google-calendar__day-label { display: flex; align-items: baseline; gap: .3rem; padding: 0 .2rem .15rem; font-weight: 600; }
+.google-calendar__month-mark { color: var(--gc-link); }
+.google-calendar__day[aria-current] .google-calendar__day-label::after { content: "Today"; margin-left: auto; font-size: .85rem; }
+
+.google-calendar__event-host { display: block; }
+.google-calendar__event, .google-calendar__event-title { --gc-fill: var(--gc-tint); border: 0 !important; background: var(--gc-main); background-image: linear-gradient(to right, transparent 4px, var(--gc-fill) 4px) !important; color: var(--gc-ink) !important; text-align: left; }
+.google-calendar__event { display: block; width: 100%; margin-top: .4rem; padding: .4rem .45rem .45rem .7rem; border-radius: 4px 0 0 4px; overflow: hidden; font-size: .88rem !important; line-height: 1.3 !important; font-weight: 600 !important; overflow-wrap: anywhere; }
+.google-calendar__event::before { content: attr(data-gc-when); display: block; font-size: .82rem; font-weight: 400; color: var(--gc-muted); }
+.google-calendar__event:hover, .google-calendar__event[aria-expanded=true] { --gc-fill: var(--tint-hover, #ede3d0); }
+/* Titles in two languages are long, so the grid shows the time and four lines. The details show it all. */
+@media (min-width: 901px) { .google-calendar__event { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; padding-block: .3rem 0; line-height: 1.42 !important; clip-path: inset(0 0 3px); } .google-calendar__event:focus-visible { clip-path: none; } }
+.google-calendar__more { display: block; margin-top: .4rem; font-size: .88rem; color: var(--gc-muted); }
+
+/* ---------- Year: small months, with a bar for each event ---------- */
+.google-calendar__months--compact { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 2rem 1.5rem; }
+.google-calendar__month-label { padding-bottom: .5rem; text-align: left; font-size: 1.15rem; font-weight: 600; color: var(--gc-ink); }
+.google-calendar__months--compact th { padding: .3rem; font-size: .8rem; }
+.google-calendar__months--compact .google-calendar__day { height: 3.4rem; padding: .2rem; font-size: .85rem; }
+.google-calendar__months--compact .google-calendar__day-label::after { display: none; }
+.google-calendar__months--compact .google-calendar__event { height: 9px; margin-top: 3px; padding: 0; border-radius: 2px; background-image: none !important; font-size: 0 !important; }
+.google-calendar__months--compact .google-calendar__event::before { display: none; }
+.google-calendar__months--compact .google-calendar__more { margin: 0; font-size: .75rem; }
+
+/* ---------- Agenda ---------- */
+.google-calendar__agenda-list { padding: 0; list-style: none; }
+.google-calendar__agenda-day { border-top: 1px solid var(--gc-line); padding: 1.3rem 0; }
+.google-calendar__agenda-day:last-child { border-bottom: 1px solid var(--gc-line); }
+.google-calendar__agenda-item { display: grid; grid-template-columns: 15rem minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; gap: .15rem 2rem; }
+.google-calendar__agenda-item + .google-calendar__agenda-item { margin-top: 1.4rem; }
+.google-calendar__agenda-item > * { grid-column: 2; }
+.google-calendar__agenda-item > .google-calendar__event-date { grid-column: 1; grid-row: 1 / span 4; font-weight: 600; }
+/* The date is repeated for each event of a day. Show it once, but keep it for screen readers. */
+.google-calendar__agenda-item + .google-calendar__agenda-item > .google-calendar__event-date { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.google-calendar__today-flag { display: inline-block; margin-left: .3rem; padding: 0 .5rem; border-radius: 4px; background: var(--gc-today); font-size: .85rem; }
+.google-calendar__event-title { padding: 0 0 0 .9rem; font-size: 1.15rem !important; font-weight: 600 !important; line-height: 1.35 !important; }
+.google-calendar__event-title { --gc-fill: var(--gc-paper); }
+.google-calendar__event-title:hover { text-decoration: underline; text-underline-offset: .18em; }
+.google-calendar__event-when, .google-calendar__event-location, .google-calendar__event-description { padding-left: .9rem; }
+.google-calendar__event-when { font-weight: 600; }
+.google-calendar__event-location { color: var(--gc-muted); overflow-wrap: anywhere; }
+/* Long descriptions are cut to two lines here. Choosing the title shows everything. */
+.google-calendar__event-description { max-width: 44em; margin-top: .3rem !important; color: var(--gc-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.google-calendar__event-description:focus-within { -webkit-line-clamp: none; }
+
+/* ---------- Event details ---------- */
+.google-calendar__popup { position: fixed; z-index: 40; width: min(25rem, calc(100vw - 1rem)); max-height: min(26rem, calc(100vh - 1rem)); overflow: auto; overscroll-behavior: contain; padding: 1.2rem 1.3rem 1.3rem; background: var(--gc-paper); border: 1px solid var(--gc-edge); border-radius: 8px; box-shadow: 0 10px 30px rgb(21 50 42 / .22); }
+.google-calendar__popup-close { position: sticky; top: 0; float: right; width: 44px; height: 44px; margin: -.3rem -.4rem .3rem .8rem; border: 0; border-radius: var(--gc-r); background: var(--gc-tint); color: var(--gc-ink); font-size: 1.4rem !important; line-height: 1 !important; }
+.google-calendar__popup-close:hover { background: var(--tint-hover, #ede3d0); }
+.google-calendar__popup-title { font-size: 1.25rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.google-calendar__popup-when { margin-top: .5rem !important; font-weight: 600; }
+.google-calendar__popup-location { color: var(--gc-muted); overflow-wrap: anywhere; }
+.google-calendar__popup-description { margin-top: .8rem !important; white-space: pre-wrap; overflow-wrap: anywhere; }
+.google-calendar__popup a, .google-calendar__panel--agenda a { color: var(--gc-link); }
+.google-calendar__popup-link { display: inline-block; margin-top: 1rem; font-weight: 600; }
+
+/* Narrower screens: the grid becomes a list of the days that have events. */
+@media (max-width: 900px) {
+  .google-calendar__range { flex-basis: 100%; }
+  .google-calendar__nav { margin-right: auto; }
+  .google-calendar__agenda-item { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .google-calendar__agenda-item > *, .google-calendar__agenda-item > .google-calendar__event-date { grid-column: 1; grid-row: auto; }
+  .google-calendar__agenda-item > .google-calendar__event-date { order: -1; margin-bottom: .4rem; color: var(--gc-link); }
+
+  .google-calendar__table:not(.google-calendar__months--compact *) { display: block; }
+  .google-calendar__table:not(.google-calendar__months--compact *) :is(tbody, tr) { display: block; }
+  .google-calendar__table:not(.google-calendar__months--compact *) thead { display: none; }
+  .google-calendar__table:not(.google-calendar__months--compact *) .google-calendar__day { display: grid; grid-template-columns: 2.6rem 3.6rem minmax(0, 1fr); height: auto; padding: .8rem; border: 0; border-bottom: 1px solid var(--gc-line); }
+  /* Not for the week view: a sliding week can start on any day, so its weekday would have to come from the view. */
+  .google-calendar__day::before { content: ""; font-weight: 600; }
+  .google-calendar__months .google-calendar__day:nth-child(1)::before { content: "Mon"; } .google-calendar__months .google-calendar__day:nth-child(2)::before { content: "Tue"; } .google-calendar__months .google-calendar__day:nth-child(3)::before { content: "Wed"; }
+  .google-calendar__months .google-calendar__day:nth-child(4)::before { content: "Thu"; } .google-calendar__months .google-calendar__day:nth-child(5)::before { content: "Fri"; } .google-calendar__months .google-calendar__day:nth-child(6)::before { content: "Sat"; } .google-calendar__months .google-calendar__day:nth-child(7)::before { content: "Sun"; }
+  .google-calendar__months--compact .google-calendar__day::before { content: none; }
+  .google-calendar__table:not(.google-calendar__months--compact *) .google-calendar__day:is(.google-calendar__day--outside, :not([aria-current], :has(.google-calendar__event, .google-calendar__month-mark))) { display: none; }
+  /* Today and the first of a month stay in the list even when they are empty. */
+  .google-calendar__table:not(.google-calendar__months--compact *) .google-calendar__day:not(:has(.google-calendar__event))::after { content: "No events"; color: var(--gc-muted); }
+  .google-calendar__day:not(.google-calendar__months--compact *)[aria-current] { box-shadow: inset 4px 0 0 var(--gc-today); }
+  .google-calendar__day[aria-current] .google-calendar__day-label::after { content: none; }
+  .google-calendar__day-label { flex-direction: row-reverse; justify-content: flex-end; padding: 0; }
+  .google-calendar__table:not(.google-calendar__months--compact *) .google-calendar__event-host { grid-column: 3; }
+  .google-calendar__table:not(.google-calendar__months--compact *) .google-calendar__event-host + .google-calendar__event-host { margin-top: .5rem; }
+  .google-calendar__table:not(.google-calendar__months--compact *) .google-calendar__event { margin-top: 0; padding: .55rem .7rem .6rem .95rem; font-size: 1rem !important; }
+  .google-calendar__event::before { font-size: .92rem; }
+  .google-calendar__more { grid-column: 3; }
+  .google-calendar__table:not(.google-calendar__months--compact *):not(:has(.google-calendar__event))::after { content: "No events in this period."; display: block; padding: 1.2rem; }
+}
+/* Phones: details slide in along the bottom, where a thumb can reach. */
+@media (max-width: 600px) {
+  .google-calendar__toolbar { gap: .7rem; }
+  .google-calendar__nav, .google-calendar__modes { width: 100%; } .google-calendar__nav a, .google-calendar__modes button { flex: 1; padding: 0 .4rem; }
+  .google-calendar__popup { top: auto !important; bottom: 0; left: 0 !important; width: 100%; max-height: 70vh; border-width: 1px 0 0; border-radius: 12px 12px 0 0; }
+}

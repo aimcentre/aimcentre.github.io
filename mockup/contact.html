@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Alberta Insight Meditation Centre (mockup)</title>
+  <meta name="description" content="Phone, email or visit the Alberta Insight Meditation Centre in Spruce Grove, just west of Edmonton.">
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Colour comparison: mockup only. Delete these two lines once a colour set is chosen. -->
+  <link rel="stylesheet" href="css/themes.css">
+  <script src="js/themes.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Mockup control: not part of the real site -->
+<div class="ribbon" role="note">
+  <span><strong>Draft mockup.</strong> The form is a sample and sends nothing.</span>
+  <input type="hidden" id="preview-date">
+</div>
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" alt="" width="52" height="52">
+      <span>Alberta Insight <br>Meditation Centre</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="programs.html">Programs</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="teachings.html">Teachings</a>
+      <a href="community-hall.html">Community Hall</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a class="btn btn--small" href="donate.html">Donate</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="phead">
+    <div class="wrap phead__in">
+      <div>
+        <h1>Ask us a question, or arrange a visit</h1>
+        <p>We are happy to hear from you, whether you are new to meditation or have known us for years.</p>
+        <dl class="reach">
+          <div><dt>Phone</dt><dd><a href="tel:+17806419795">780-641-9795</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:info@abva.org">info@abva.org</a></dd></div>
+          <div><dt>Address</dt><dd>26302 Township Road 514<br>Spruce Grove, AB T7Y 1C8<br><a class="link" href="#find-us">Map and directions</a></dd></div>
+        </dl>
+      </div>
+      <img src="images/centre.jpg" alt="The centre, a log and brick building beside tall spruce trees">
+    </div>
+  </section>
+  <div class="first"><div class="wrap first__in">
+    <p>Visitors are welcome. Please call ahead to arrange a time, so that someone is here to meet you.</p>
+    <div class="actions"><a class="btn btn--light" href="tel:+17806419795">Call 780-641-9795</a></div>
+  </div></div>
+
+  <!-- ===== Message form and who to contact ===== -->
+  <section class="section" id="write">
+    <div class="wrap contact">
+      <div>
+        <h2>Send us a message</h2>
+        <p class="head__sub">For a funeral or anything urgent, please phone instead.</p>
+        <form id="contact-form" class="contact__form">
+          <label class="field">What is it about?
+            <select id="topic" name="topic" required aria-describedby="topic-to">
+              <option value="">Choose a subject</option>
+              <option value="monks" data-to="the abbot">Visiting the temple, meditation or meeting a monk</option>
+              <option value="services" data-to="the abbot">Almsgiving (dāna) invitations, ceremonies and family services</option>
+              <option value="programs" data-to="our programs team">A question about a program</option>
+              <option value="giving" data-to="our Membership Director">Donations and tax receipts</option>
+              <option value="partners" data-to="our president">Funding, partnerships or using our space</option>
+              <option value="other" data-to="our general mailbox">Volunteering or something else</option>
+            </select>
+          </label>
+          <p class="note" id="topic-to" aria-live="polite"></p>
+          <div class="contact__pair">
+            <label class="field">Your name<input name="name" autocomplete="name" required></label>
+            <label class="field">Email<input name="email" type="email" autocomplete="email" required></label>
+          </div>
+          <label class="field">Your message<textarea name="message" rows="6" required></textarea></label>
+          <div class="actions"><button class="btn">Send message</button></div>
+          <p class="note">Mockup only: nothing you type is sent or saved.</p>
+        </form>
+        <div id="contact-sent" class="contact__sent" tabindex="-1" hidden>
+          <h3>Thank you for writing</h3>
+          <p>Your message would go to <span id="sent-to"></span>, and the reply to <strong id="sent-email"></strong>.</p>
+          <p class="note">Mockup only: no message was sent.</p>
+          <button type="button" class="btn btn--line" id="contact-again">Write another message</button>
+        </div>
+      </div>
+
+      <div>
+        <h2>Who to contact</h2>
+        <p class="head__sub">You can also go straight to the right person or page.</p>
+        <ul class="who">
+          <li><h3>The monks</h3><p>Visiting the temple, meditation and the teachings, a private talk with a monk, almsgiving (<i>dāna</i>) invitations, or ceremonies and family services.</p><a href="mailto:abbot@abva.org">abbot@abva.org</a></li>
+          <li><h3>Programs and registration</h3><p>Register online for the programs you would like to attend. To hear about new ones, join our WhatsApp group or mailing list.</p>
+            <div class="who__links"><a href="programs.html">Find a program and register</a><a href="https://chat.whatsapp.com/KlizEdJNvHiJIbE49bTPWx">Join our WhatsApp group</a><a href="#mailing-list">Join our mailing list</a></div></li>
+          <li><h3>Donations and tax receipts</h3><p>Our Membership Director can help with a gift you have made or would like to make.</p><a href="mailto:donations@abva.org">donations@abva.org</a></li>
+          <li><h3>Community Hall</h3><p>See the plans and progress, make a gift or pledge, or offer your help. The forms are on the project page.</p>
+            <div class="who__links"><a href="community-hall.html">Go to the Community Hall page</a><a href="community-hall.html#support">Ways to support the hall</a></div></li>
+          <li><h3>Funding and partnerships</h3><p>Grants, administration, or using our space.</p><a href="mailto:president@abva.org">president@abva.org</a></li>
+          <li><h3>Volunteering and everything else</h3><p>Not sure who to ask? Write here and we will pass it on.</p><a href="mailto:info@abva.org">info@abva.org</a></li>
+        </ul>
+        <p class="who__more"><a class="link" href="about.html#people">See the executive committee</a></p>
+      </div>
+    </div>
+
+    <div class="wrap"><div class="news" id="mailing-list">
+      <div>
+        <h2>Join our mailing list</h2>
+        <p class="head__sub">We will email you about upcoming programs and events. The list is open to everyone, and you can unsubscribe at any time.</p>
+      </div>
+      <div>
+        <form id="news-form">
+          <div class="contact__pair">
+            <label class="field">Your name<input name="name" autocomplete="name" required></label>
+            <label class="field">Email<input name="email" type="email" autocomplete="email" required></label>
+          </div>
+          <label class="check"><input type="checkbox" name="consent" required> Yes, send me emails about programs and events</label>
+          <div class="actions"><button class="btn">Join the mailing list</button></div>
+          <p class="note">Mockup only: nothing you type is sent or saved.</p>
+        </form>
+        <div id="news-done" class="news__done" tabindex="-1" hidden>
+          <h3>Please check your email</h3>
+          <p>We would send a message to <strong id="news-email"></strong>. Open the link in it to confirm that you want to join.</p>
+          <p class="note">Mockup only: nothing was sent, and you were not added to a list.</p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ===== Map and visit ===== -->
+  <section class="section section--tint" id="find-us">
+    <div class="wrap findus">
+      <div>
+        <h2>Find us</h2>
+        <address>26302 Township Road 514<br>Spruce Grove, AB T7Y 1C8</address>
+        <a class="btn" href="https://goo.gl/maps/zHMsTwxu8jTVsSQHA">Get directions</a>
+        <h3>Before you come</h3>
+        <ul class="findus__tips">
+          <li><b>For a program:</b> check the <a href="calendar.html">calendar</a> first, as dates sometimes change.</li>
+          <li><b>For a visit:</b> please call ahead to arrange a time.</li>
+          <li><b>For your first time:</b> read <a href="index.html#visit">what to wear and what to expect</a>.</li>
+        </ul>
+      </div>
+      <iframe class="findus__map" title="Map showing the centre at 26302 Township Road 514, Spruce Grove" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2377.2491514626167!2d-113.76780749999999!3d53.428253299999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x539ff36a00d8c2cd%3A0x3a88fbdd697de2ec!2s26302%20Township%20Rd%20514%2C%20Spruce%20Grove%2C%20AB%20T7Y%201C8!5e0!3m2!1sen!2sca!4v1766996496020!5m2!1sen!2sca"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <strong>Alberta Insight Meditation Centre</strong>
+      <p>Run by the Alberta Buddhist Vihara Association, a registered charity.</p>
+      <p>© 2027 Alberta Buddhist Vihara Association</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="index.html#week">This week</a><a href="calendar.html">Calendar</a><a href="index.html#month">Register</a><a href="programs.html">All programs</a><a href="programs.html#retreats">Days and retreats</a><a href="teachings.html">Teachings</a>
+      <a href="community-hall.html">Community Hall</a><a href="index.html#services">Ceremonies and services</a><a href="https://aimcentre.abva.org/gallery">Gallery</a><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="donate.html">Donate</a>
+    </nav>
+    <nav aria-label="Social">
+      <a href="https://www.facebook.com/alberta.insight.meditation.centre.2025/">Facebook</a>
+      <a href="https://www.youtube.com/@Media-ABVA">YouTube</a>
+      <a href="mailto:info@abva.org">Email</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="dialog" aria-labelledby="dlg-title"><div id="dlg-body"></div></dialog>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>

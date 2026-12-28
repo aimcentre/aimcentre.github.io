@@ -1,0 +1,108 @@
+/* Mockup only: the colour sets being compared, and the switcher that changes them (js/themes.js).
+   "Spruce" is the default, at the top of styles.css. To keep another set, copy its values there, then
+   delete this file, js/themes.js and the two lines that load them in each page. */
+
+/* The first design: greenish backgrounds, near-black titles, paler gold. */
+[data-theme="original"] {
+  --ink: #24302b;
+  --muted: #58645e;
+  --main: #1f4538;
+  --main-deep: #15322a;
+  --band: #1f4538;
+  --on-band: #dbe6df;
+  --ring: #6f9585;
+  --foot: #15322a;
+  --head: #24302b;
+  --title: #8b4513;
+  --gold: #e3bd62;
+  --gold-hover: #d9b050;
+  --gold-light: #eed08a;
+  --paper: #fdfcf9;
+  --tint: #f1f2ea;
+  --tint-hover: #e2e6d8;
+  --today: #fffaea;
+  --blank: #dde1d3;
+  --line: #d9dcd0;
+  --rule: #cfd3c5;
+  --edge: #aeb5a8;
+  --field: #8b958d;
+  --tag: #f7e7bd;
+  --tag-ink: #5b4108;
+  --shade: rgb(21 50 42 / .6);
+}
+
+/* Brown leads, green supports. Closest to the live site. */
+[data-theme="cedar"] {
+  --ink: #2e2620;
+  --muted: #66594d;
+  --main: #7a3b10;
+  --main-deep: #5a2a0a;
+  --band: #2f5143;
+  --on-band: #e3eae0;
+  --ring: #7fa08f;
+  --foot: #3b2012;
+  --head: #5a2a0a;
+  --title: #8b4513;
+  --gold: #eba83a;
+  --gold-hover: #df9824;
+  --gold-light: #f4c983;
+  --paper: #fffcf6;
+  --tint: #faf0df;
+  --tint-hover: #f1e2c8;
+  --today: #fff4d9;
+  --blank: #ecdfc9;
+  --line: #e9dbc4;
+  --rule: #dccbaf;
+  --edge: #bda98c;
+  --field: #94826b;
+  --tag: #fbe0ae;
+  --tag-ink: #5e3a06;
+  --shade: rgb(59 32 18 / .6);
+}
+
+/* Lighter and quieter: soft green, sand in place of gold. */
+[data-theme="sage"] {
+  --ink: #30342e;
+  --muted: #5f635a;
+  --main: #4c6952;
+  --main-deep: #3b5341;
+  --band: #4c6952;
+  --on-band: #f0f4ec;
+  --ring: #b0c5b1;
+  --foot: #3b5341;
+  --head: #3b5341;
+  --title: #74512f;
+  --gold: #dccba3;
+  --gold-hover: #d0bc8d;
+  --gold-light: #ebe0c6;
+  --paper: #fffdf9;
+  --tint: #f6f2e8;
+  --tint-hover: #eae5d6;
+  --today: #faf5e6;
+  --blank: #e5e3d6;
+  --line: #e4e0d3;
+  --rule: #d6d2c2;
+  --edge: #b3b1a1;
+  --field: #898878;
+  --tag: #efe5cb;
+  --tag-ink: #544423;
+  --shade: rgb(59 83 65 / .6);
+}
+
+/* The switcher */
+.themes { position: fixed; right: 1rem; bottom: 1rem; z-index: 30; display: flex; align-items: center; gap: .25rem; padding: .3rem; background: #fff; color: #2a2a2a; border: 1px solid #8a8a8a; border-radius: 10px; box-shadow: 0 4px 16px rgb(0 0 0 / .2); font-size: .92rem; }
+.themes__label { padding: 0 .4rem 0 .6rem; font-weight: 600; }
+.themes button { display: flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 .75rem; border: 0; border-radius: 7px; background: none; font-weight: 500; white-space: nowrap; }
+.themes button:hover { background: #f0f0f0; }
+.themes button[aria-pressed=true] { background: #2a2a2a; color: #fff; }
+.themes i { width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 1px solid #fff; box-shadow: 0 0 0 1px #8a8a8a; }
+.footer { padding-bottom: 6.5rem; } /* room for the switcher at the end of the page */
+@media (max-width: 760px) {
+  .themes { left: 50%; right: auto; bottom: .6rem; transform: translateX(-50%); }
+  .themes__label, .themes__long { display: none; } .themes__cap { display: inline-block; } .themes__cap::first-letter { text-transform: uppercase; }
+  .themes { gap: 0; font-size: .85rem; } .themes button { padding: 0 .45rem; gap: .3rem; }
+}
+@media (max-width: 359px) {
+  .themes i { display: none; }
+}
+@media print { .themes { display: none; } }
