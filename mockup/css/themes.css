@@ -1,5 +1,5 @@
 /* Mockup only: the colour sets being compared, and the switcher that changes them (js/themes.js).
-   "Spruce" is the default, at the top of styles.css. To keep another set, copy its values there, then
+   "Original" is the default (js/themes.js). "Spruce" is at the top of styles.css. To keep another set, copy its values there, then
    delete this file, js/themes.js and the two lines that load them in each page. */
 
 /* The first design: greenish backgrounds, near-black titles, paler gold. */

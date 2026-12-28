@@ -1,7 +1,7 @@
 /* Mockup only: switches between the colour sets in css/themes.css. Loaded in the <head> so a page never flashes the wrong colours. */
 (() => {
   const THEMES = [["original", "Original", "#1f4538", "#e3bd62"], ["spruce", "Spruce", "#1f4538", "#8b4513"], ["cedar", "Cedar", "#7a3b10", "#eba83a"], ["sage", '<span><span class="themes__long">Cream and </span><span class="themes__cap">sage</span></span>', "#4c6952", "#f0e6cc"]];
-  const root = document.documentElement, KEY = "aimc-theme";
+  const root = document.documentElement, KEY = "aimc-theme-2";
   const known = t => THEMES.some(([id]) => id === t) ? t : null;
   // Storage can be blocked, for example when the page is opened straight from a folder.
   const read = store => { try { return known(window[store].getItem(KEY)); } catch { return null; } };
@@ -24,7 +24,7 @@
   const asked = known(new URLSearchParams(location.search).get("theme")), tab = read("sessionStorage");
   const nav = performance.getEntriesByType("navigation")[0];
   const chosen = (nav && nav.type === "back_forward" ? tab || asked : asked || tab) || read("localStorage");
-  apply(chosen || "spruce");
+  apply(chosen || "original");
   if (chosen) remember(chosen);
   addEventListener("pageshow", ev => { const t = read("sessionStorage"); if (ev.persisted && t) { apply(t); remember(t); } });
 
