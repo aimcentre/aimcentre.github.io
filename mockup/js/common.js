@@ -107,7 +107,7 @@
     const all = () => {
       $("preview-date").value = iso(S.now);
       // Keep a chosen preview date when moving between pages.
-      document.querySelectorAll('a[href^="index.html"], a[href^="programs.html"], a[href^="teachings.html"], a[href^="about.html"], a[href^="calendar.html"], a[href^="contact.html"], a[href^="donate.html"], a[href^="community-hall.html"]').forEach(a => {
+      document.querySelectorAll('a[href^="index.html"], a[href^="programs.html"], a[href^="teachings.html"], a[href^="gallery.html"], a[href^="about.html"], a[href^="calendar.html"], a[href^="contact.html"], a[href^="donate.html"], a[href^="community-hall.html"]').forEach(a => {
         const [, page, hash = ""] = a.getAttribute("href").match(/^([^?#]+)[^#]*(#.*)?$/);
         a.setAttribute("href", page + (S.dated ? "?date=" + iso(S.now) : "") + hash);
       });

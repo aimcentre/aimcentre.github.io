@@ -1,6 +1,6 @@
-# AIM Centre mockup: homepage, Programs, Calendar, Teachings, Community Hall, About, Contact and Donate pages
+# AIM Centre mockup: homepage, Programs, Calendar, Teachings, Gallery, Community Hall, About, Contact and Donate pages
 
-Open `index.html` (homepage), `programs.html`, `calendar.html`, `teachings.html`, `community-hall.html`, `about.html`, `contact.html` or `donate.html` in a browser. No build step. It uses the Albert Sans font from Google Fonts, and falls back to a system font offline.
+Open `index.html` (homepage), `programs.html`, `calendar.html`, `teachings.html`, `gallery.html`, `community-hall.html`, `about.html`, `contact.html` or `donate.html` in a browser. No build step. It uses the Albert Sans font from Google Fonts, and falls back to a system font offline.
 
 - `js/data.js`: programs and the 2027 calendar. Every list on both pages is worked out from it. `groups` sets the sections of the Programs page.
 - `js/recordings.js`: the external resources and the recordings on the Teachings page. To add a recording, add a line to its series.
@@ -12,8 +12,9 @@ Open `index.html` (homepage), `programs.html`, `calendar.html`, `teachings.html`
 - `contact.html` has its own text, and the subjects in its form. `js/contact.js` runs the form. The map needs an internet connection.
 - `donate.html` has its own text and the hall figures. `js/donate.js` runs the choice of payment method and the copy button.
 - `community-hall.html` is a copy of the live page's markup, text and figures from December 28, 2026, inside this mockup's header and footer. Only `css/community-hall.css` (the new look) and `js/community-hall.js` (stands in for the server, so the forms send nothing) are written for the mockup. `css/building-project.css` is compiled from the live site's `_building-project.scss`, and `js/building-project.js` and `js/building-forms.js` are exact copies of the live scripts: copy them again if those change. Icons come from Font Awesome, so they need an internet connection.
+- `gallery.html` lists the albums in `js/albums.js`, which were read from the shared Google Photos albums on December 28, 2026. `js/gallery.js` runs the search, the year filter and "Show older albums". Covers are small copies in `images/gallery`, named after the last part of each album's link.
 - `about.html` has all its own text, including the bios and the committee list.
-- The header and footer are copied in each HTML file, so change all eight.
+- The header and footer are copied in each HTML file, so change all nine.
 - The date box at the very top previews the homepage on any day in 2027. `index.html?date=2027-06-08` does the same in a link. Without a date, it uses today, or January 4, 2027 outside that year.
 - Photos are from the site's own gallery, cropped to remove captions. `hall-rendering.svg` is from the Community Hall mockup.
 - Registration forms are samples: nothing is sent or saved.
@@ -59,6 +60,20 @@ The recordings come from the live page and the centre's two YouTube channels (`@
 - **Aathaapi** (aathaapi.org) refused an automated check, so its link and description are unverified.
 - **Left out:** a second copy of the June 21, 2026 Ogha Tharana session, and a 95-second Poson 2025 clip.
 - **Consent:** some recordings may show or name participants. This matters more once they are easy to find.
+
+## Gallery page: to confirm
+
+Each album shows only its Google Photos cover, title, date and number of photos, and opens the album. The list of albums is the live gallery's.
+
+- **Titles** are Google's, spelling included ("Katina Rob Offering", "Pirith Charnting"). Correct them in Google Photos.
+- **Dates** are the day of the first photo in the album, taken from the photos. They differ from the live gallery's typed dates in many albums, usually by a day. Some are wrong in Google Photos because of a camera's clock or later uploads: "Vesak Fesitivities at SVMC" shows November 5, 2016 instead of May, and "Rains Retreat Robe Preparation 2025" shows May 16. Correct the photo dates there.
+- **Number of photos** includes any videos.
+- **Not carried over from the live gallery:** the photographers' names, which were typed in by hand. To keep a credit, add it to the album's title in Google Photos.
+- **Left out:** "Mindfulness Program at Devon Library 2019", following the owner's decision about pictures of that monk, and "Building Budumadura" (2022) and "Tranquility Residential Retreat" (2017). The live gallery has no link for the first of these two, and the wrong link (the 2017 bottle drive) for the second.
+- **Other covers and albums** may show the same monk. The owner needs to check them.
+- **Privacy:** Google's page for a shared album also gives out the names of the people who joined it, and for some an email address. The site must never read or show these. Consider turning off joining and comments in each album's sharing options.
+- **Consent:** many covers show children.
+- **On the real site:** an editor would paste an album's link, and the site would read the rest from the album's public page and keep a copy. Google has no supported way to read shared albums that an app did not create, so this could break if Google changes that page. Saved albums would still show.
 
 ## Calendar page: to confirm
 
