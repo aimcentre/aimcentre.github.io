@@ -115,7 +115,7 @@ window.AIMC = {
   // ---------- Programs page: sections, and which programs go in each ----------
   // events: which dated events (not monthly programs) are listed under the section
   groups: [
-    { id: "meditation", nav: "Meditation", title: "Learn and practise meditation", image: "images/library-mindfulness.jpg", alt: "People seated in a row, listening to a monk lead a mindfulness session",
+    { id: "meditation", nav: "Meditation", title: "Learn and practise meditation", image: "images/evening-meditation.jpg", alt: "People seated on cushions in the meditation hall, facing two monks and a Buddha statue",
       intro: "Guided practice in calming the mind (samatha) and seeing clearly (vipassanā), for beginners and experienced meditators.", items: ["beginners", "personal", "guided", "samma-ditti"] },
     { id: "retreats", nav: "Days and retreats", title: "Full days and retreats", image: "images/practice-day.jpg", alt: "Rows of people sitting on meditation cushions in a bright hall, seen from above",
       intro: "Step away from the usual pace for a day or longer.", items: ["retreat", "sil"], events: "retreat", eventsTitle: "Special programs coming up" },
@@ -153,7 +153,7 @@ window.AIMC = {
     { date: "2027-04-17", program: "sil", gloss: "Bak Poya Sil Program" },
     { date: "2027-04-18", start: "19:00", end: "20:00", title: "New Year Blessings", gloss: "Pūjā", kind: "ceremony" },
     // May
-    { date: "2027-05-08", start: "12:15", end: "14:00", title: "Community Blood Donation", gloss: "Organized by our youth association, ABYA", kind: "community", place: "Canadian Blood Services, Edmonton", register: true, image: "images/blood-donation.webp",
+    { date: "2027-05-08", start: "12:15", end: "14:00", title: "Community Blood Donation", gloss: "Organized by our youth association, ABYA", kind: "community", place: "Canadian Blood Services, Edmonton", register: true, image: "images/blood-donation.jpg",
       about: "Our yearly group donation in support of Canadian Blood Services, organized by our young members." },
     { date: "2027-05-16", start: "08:45", end: "13:30", title: "Children's Day of Practice", group: "youth", gloss: "Vesak Sil Program for Children", kind: "meditation", register: true, image: "images/outdoor-circle.jpg",
       about: "A morning of practice and teachings for children, in the season that marks the Buddha's birth and awakening." },
@@ -164,7 +164,7 @@ window.AIMC = {
     // June
     { date: "2027-06-05", program: "retreat" },
     { date: "2027-06-06", start: "13:30", end: "17:30", title: "Cleaning and Gardening Day", kind: "community" },
-    { date: "2027-06-13", start: "17:00", end: "19:00", title: "Public Mindfulness Program", group: "retreat", kind: "meditation", tentative: true, register: true, image: "images/library-mindfulness.jpg",
+    { date: "2027-06-13", start: "17:00", end: "19:00", title: "Public Mindfulness Program", group: "retreat", kind: "meditation", tentative: true, register: true, image: "images/centre.jpg",
       about: "An introduction to mindfulness for the wider community." },
     { date: "2027-06-18", program: "guided" },
     { date: "2027-06-19", program: "sil", gloss: "Poson Poya Sil Program" },

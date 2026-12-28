@@ -41,7 +41,7 @@ These are not in the source documents:
 - Which programs need registration. The mockup assumes all three monthly programs do.
 - The language of the one-day retreat and the guided evening.
 - That a newcomer will be greeted on their first visit (shown after registering).
-- Consent to use the photos on the homepage, especially those showing children.
+- Consent to use the photos on the homepage, especially those showing children. The heading photo (Rains Retreat Invitation 2026) shows people mostly from behind.
 - A photo of Bhante Somissara, and the charity registration number for funders.
 
 ## Teachings page: to confirm
@@ -81,7 +81,7 @@ Names, dates and roles come from the live About page, read on December 27, 2026.
 - **Committee:** check that the list is current. There is no email for Monastic Support ("TBD" on the live page). Membership uses `donations@abva.org`, as on the live page.
 - **Charity registration number** and a **photo of Bhante Somissara** are marked "to come".
 - **Written for the mockup:** the heading, "Learning by practising", the three short answers beside it, "How the monks live", and the volunteering text.
-- **Photos:** consent for the gardening and robe-dyeing pictures. The robe picture is from the live gallery, cropped to remove captions.
+- **Photos:** consent for the picture of the community on the lawn (Rains Retreat Invitation 2026, from the shared Google Photos album; it includes children) and robe-dyeing (from the live gallery). Both are cropped to remove captions.
 
 ## Contact page: to confirm
 
@@ -91,6 +91,7 @@ The phone number, address, map and the request to call ahead come from the live 
 - **Who answers what (owner, December 27, 2026):** the monks come first, and also answer about visiting and almsgiving invitations. Programs point to online registration, the WhatsApp group and the mailing list, not an email address. Donation and tax receipt questions go to the Membership Director, `donations@abva.org`.
 - **Community Hall (owner, December 27, 2026):** the contact list sends people to the hall's own page, which is already built in the app and has its own forms (give or pledge, start a campaign, offer help). The mockup links to `community-hall.html`; the real site should link to the real page. The message form has no hall subject. General donation questions still go to `donations@abva.org`.
 - **Program questions in the message form** go to "our programs team" (`programs@abva.org`). Check that someone reads it, and `info@abva.org`.
+- **Photo:** consent for the 2025 New Year gathering (live gallery, cropped to remove captions; it includes children). It is only 589 pixels wide, so a larger original would be better.
 - **Mailing list form:** new. The real site needs a service to hold the list, a confirmation email, a record of consent and an unsubscribe link (Canada's anti-spam law, CASL). None has been chosen.
 - **WhatsApp group:** anyone with the link can join, and members can see each other's phone numbers. Consider having an admin approve new members.
 - **Written for the mockup:** the heading, the subject descriptions, and the advice to phone about a funeral or anything urgent.
