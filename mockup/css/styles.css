@@ -324,6 +324,8 @@ dialog.is-video { width: min(960px, calc(100vw - 2rem)); }
 .record > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--rule); } .record > div:last-child { border-bottom: 1px solid var(--rule); }
 .record dt { color: var(--muted); } .record dd { font-weight: 600; }
 .people__head { margin: 2.6rem 0 .8rem; color: var(--title); }
+.gov { margin-top: clamp(2.2rem, 5vw, 3.5rem); scroll-margin-top: 7rem; } .gov h3 { color: var(--title); } .gov p { color: var(--muted); margin-top: .5rem; } .gov .actions { margin-top: 1.1rem; } .gov .gov__member { margin-top: 2rem; } .gov .link { display: inline-block; margin-top: .6rem; }
+.gov__docs li { border-top: 1px solid var(--rule); padding: .75rem 0 .85rem; } .gov__docs li:last-child { border-bottom: 1px solid var(--rule); } .gov__docs a { font-weight: 600; } .gov__docs p { margin-top: .15rem; }
 .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--gap); }
 .people li { border-top: 1px solid var(--rule); padding: .8rem 0 1rem; } .people li > * { display: block; } .people b { font-weight: 600; font-size: 1.1rem; }
 .people span { color: var(--muted); font-size: .95rem; } .people a { font-size: .95rem; overflow-wrap: anywhere; width: fit-content; }

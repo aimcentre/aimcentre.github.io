@@ -43,7 +43,7 @@ These are not in the source documents:
 - The language of the one-day retreat and the guided evening.
 - That a newcomer will be greeted on their first visit (shown after registering).
 - Consent to use the photos on the homepage, especially those showing children. The heading photo (Rains Retreat Invitation 2026) shows people mostly from behind.
-- A photo of Bhante Somissara, and the charity registration number for funders.
+- A photo of Bhante Somissara.
 
 ## Teachings page: to confirm
 
@@ -94,9 +94,20 @@ Names, dates and roles come from the live About page, read on December 27, 2026.
 - **Meditation hut (kuti):** that building has started, and the hope for walking paths, come from `research.docx`, a draft announcement that wasn't yet approved for release.
 - **History:** the owner gave 2006 for the first premises with a resident monk. The mockup takes that to be the Samatha Vipassana Meditation Centre on Millbourne Road West, under Ven. Thalgaswewe Seelananda. The live history page has no content yet.
 - **Committee:** check that the list is current. There is no email for Monastic Support ("TBD" on the live page). Membership uses `donations@abva.org`, as on the live page.
-- **Charity registration number** and a **photo of Bhante Somissara** are marked "to come".
+- **Photo of Bhante Somissara** is marked "to come".
 - **Written for the mockup:** the heading, "Learning by practising", the three short answers beside it, "How the monks live", and the volunteering text.
 - **Photos:** consent for the picture of the community on the lawn (Rains Retreat Invitation 2026, from the shared Google Photos album; it includes children) and robe-dyeing (from the live gallery). Both are cropped to remove captions.
+
+## Bylaws and policies: to confirm
+
+The PDFs are in `documents/`, copied from `../../Governance/` with short names, so that the links work wherever the mockup folder is opened from. The links are on About ("How we are governed"), Donate, Contact ("Raise a concern") and the homepage ("What does it cost?"). "Governance" in every footer leads to the About part.
+
+- **Publishing them:** check that the committee and the Bhantes agree to all of them being public. The Operational Policy covers ending a monk's residency, and the Administration Policy covers sponsored trips to Sri Lanka.
+- **Unfinished parts:** the Administration Policy has an empty "Operational Procedures (to be developed)" list, and its revision table still shows drafts.
+- **Bylaws:** the pages show no adoption date. The PDF's title, which shows in the browser tab, is "ABVA Bylaws - 2026 Aproved": correct the spelling.
+- **When a policy changes:** replace its own PDF and the full framework, in both `../../Governance/` and `documents/`.
+- **Fundraising policy:** the Community Hall campaign form mentions one, but there is none in the folder.
+- **Written for the mockup:** the policy descriptions, "Become a member" (from section 3 of the bylaws), "How do you look after donations?", "Raise a concern", and "Our programs are normally free" (from section 1.3 of the Operational Policy). Concerns go to `president@abva.org`; the policy also names the abbot, the Dhamma School principal and any committee member.
 
 ## Contact page: to confirm
 
